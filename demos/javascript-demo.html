@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySprint — Vanilla ES6+ JavaScript Demo | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="js-demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-left">
+      <a class="pill" href="../javascript.html">&larr; Back to JavaScript</a>
+      <a class="pill" href="../index.html">Home</a>
+      <span class="badge">Demo 05 · Vanilla ES6+ · 0 Frameworks</span>
+    </div>
+    <button type="button" class="pill" id="jsThemeBtn">Dark Mode</button>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>StudySprint — Interactive Study Planner</h1>
+      <p>Demonstrates DOM manipulation, event delegation, form validation, functional array methods (<code>.filter</code>, <code>.map</code>, <code>.reduce</code>), <code>localStorage</code> persistence, <code>setInterval</code> timers, and <code>async/await</code> Promises with <code>try/catch/finally</code> — all 100% offline.</p>
+    </section>
+
+    <section class="kpi-grid" aria-label="Study metrics">
+      <div class="kpi"><span class="kpi-val" id="kpiTotal">0</span><span class="kpi-label">Total Sessions</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiDone">0</span><span class="kpi-label">Completed</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiMins">0m</span><span class="kpi-label">Planned Minutes</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiPct">0%</span><span class="kpi-label">Completion Rate</span></div>
+    </section>
+
+    <div class="layout">
+      <!-- Left: CRUD Study Session List -->
+      <section class="panel" aria-labelledby="plannerH">
+        <div class="panel-head">
+          <h2 id="plannerH">Study Session Tracker</h2>
+          <span class="badge">DOM + localStorage</span>
+        </div>
+        <div class="panel-body">
+          <form id="sessionForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sTitle">Task Title</label>
+                <input id="sTitle" type="text" placeholder="e.g., Revise DOM event bubbling" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sTopic">Topic</label>
+                <select id="sTopic">
+                  <option value="Full Stack">Full Stack</option>
+                  <option value="HTML">HTML</option>
+                  <option value="CSS">CSS</option>
+                  <option value="Bootstrap">Bootstrap</option>
+                  <option value="JavaScript" selected>JavaScript</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sMins">Minutes</label>
+                <input id="sMins" type="number" min="5" max="240" value="30">
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Add Session</button>
+            </div>
+            <div class="err-msg" id="formErr" role="alert"></div>
+          </form>
+
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search tasks (press / to focus)..." aria-label="Search study sessions">
+            <select id="topicFilter" aria-label="Filter by topic">
+              <option value="All">All Topics</option>
+              <option value="Full Stack">Full Stack</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="Bootstrap">Bootstrap</option>
+              <option value="JavaScript">JavaScript</option>
+            </select>
+          </div>
+
+          <div id="sessionList" class="session-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Right: Timer, Async/Await & Event Log -->
+      <div class="stack">
+        <section class="panel" aria-labelledby="timerH">
+          <div class="panel-head">
+            <h2 id="timerH">Pomodoro Focus Timer</h2>
+            <span class="badge">setInterval</span>
+          </div>
+          <div class="panel-body timer-box">
+            <div class="timer-ring">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="ring-bg" cx="70" cy="70" r="62"></circle>
+                <circle class="ring-fg" id="ringFg" cx="70" cy="70" r="62"></circle>
+              </svg>
+              <div class="timer-text" id="timerText">25:00</div>
+            </div>
+            <div class="timer-actions">
+              <button type="button" class="btn btn-primary" id="timerStart">Start</button>
+              <button type="button" class="btn" id="timerReset">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="asyncH">
+          <div class="panel-head">
+            <h2 id="asyncH">Async Study Tip Loader</h2>
+            <span class="badge">async / await</span>
+          </div>
+          <div class="panel-body">
+            <div class="tip-box" id="tipBox" aria-live="polite">Click the button below to simulate an asynchronous API call backed by a JavaScript <code>Promise</code>.</div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <label class="check-row">
+                <input type="checkbox" id="failTipToggle"> Simulate rejection
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" id="loadTipBtn">Fetch Tip (Async)</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="logH">
+          <div class="panel-head">
+            <h2 id="logH">Live DOM Event Log</h2>
+            <span class="badge">Delegation</span>
+          </div>
+          <div class="panel-body">
+            <ul class="log-list" id="eventLog" aria-live="polite"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js-demo.js" defer></script>
+</body>
+</html>

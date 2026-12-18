@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How HyperText Markup Language defines meaningful document hierarchy, accessible forms, structured data tables, and native browser interactivity without JavaScript.">
+  <title>HTML5 — Anish Kumal | CET138</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html" aria-current="page">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Topic 02: HTML5</span>
+          </nav>
+          <a class="btn btn-ghost" href="index.html">&larr; Back to Home</a>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Section 02 of 05 &middot; 20 Marks</span>
+            <h1>HTML5 — Semantic Structure &amp; Accessibility</h1>
+            <p class="hero-lead">How HyperText Markup Language defines meaningful document hierarchy, accessible forms, structured data tables, and native browser interactivity without JavaScript.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="demos/html-demo.html">Launch Live Demo &#8599;</a>
+              <a class="btn btn-secondary" href="#code-evidence">Jump to Code Evidence</a>
+            </div>
+          </div>
+
+          <aside class="outcome-box" aria-label="Key topics covered">
+            <h2>What This Page Demonstrates</h2>
+            <ul class="outcome-list">
+            <li>Use HTML5 landmarks (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;) accurately.</li>
+            <li>Explain how semantic markup informs the DOM, Accessibility Tree, and SEO.</li>
+            <li>Build accessible data tables with &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;, and scope.</li>
+            <li>Apply native HTML5 constraint validation and interactive &lt;details&gt;/&lt;summary&gt; elements.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="subnav-strip">
+      <div class="container">
+        <nav class="subnav-pills" aria-label="On this page">
+          <a href="#concepts">1. Core Concepts</a>
+          <a href="#diagram">2. Visual Diagram</a>
+          <a href="#comparison">3. Comparison</a>
+          <a href="#code-evidence">4. Code Evidence</a>
+          <a href="#live-demo">5. Live Example</a>
+          <a href="#best-practices">6. Best Practices</a>
+          <a href="#references">7. References</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section class="topic-section" id="concepts" aria-labelledby="h-concepts">
+      <div class="container">
+        <div class="sec-kicker">01 &middot; Understanding the Concept</div>
+        <h2 id="h-concepts">Core Theory &amp; Practical Role</h2>
+        <div class="prose-grid">
+          <div>
+          <p>HTML (HyperText Markup Language) is the foundational structural language of the World Wide Web. Maintained as a Living Standard by WHATWG, HTML describes the meaning and hierarchy of content — headings, paragraphs, lists, navigation links, tables, images, and form controls — rather than its visual decoration. When a browser downloads an HTML document, it parses the markup into the Document Object Model (DOM) and simultaneously exposes an Accessibility Tree consumed by screen readers, voice navigation tools, and braille displays.</p>
+          <p>Earlier web pages relied heavily on generic &lt;div&gt; containers styled with class names such as div.header or div.footer. While visually acceptable once CSS loaded, generic wrappers convey no intrinsic meaning to assistive technologies or search crawlers. Modern HTML5 replaces &#x27;div soup&#x27; with semantic landmarks — including &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;section&gt;, &lt;aside&gt;, and &lt;footer&gt; — allowing keyboard and screen-reader users to jump straight to primary content or navigation regions in a single shortcut.</p>
+          <p>Equally important, HTML5 ships with rich native features that remove unnecessary JavaScript complexity. Elements such as &lt;details&gt; and &lt;summary&gt; create keyboard-accessible disclosure accordions out of the box; &lt;meter&gt; and &lt;progress&gt; communicate measurements and completion; &lt;time datetime=&quot;...&quot;&gt; supplies machine-readable dates; and form attributes such as required, type=&quot;email&quot;, pattern, min, and &lt;datalist&gt; enforce native constraint validation cleanly even when scripts are disabled.</p>
+          </div>
+          <aside class="key-terms" aria-label="Key terminology">
+            <h3>Key Terminology</h3>
+            <dl>
+            <dt>Semantic Element</dt><dd>A tag whose name explicitly communicates the role of its content (e.g., &lt;article&gt;, &lt;nav&gt;, &lt;table&gt;) rather than acting as a blank container.</dd>
+            <dt>Landmark Region</dt><dd>A major structural area (&lt;main&gt;, &lt;nav&gt;, &lt;header&gt;, &lt;aside&gt;, &lt;footer&gt;) mapped directly to ARIA roles for rapid assistive navigation.</dd>
+            <dt>Constraint Validation</dt><dd>Native browser API and HTML attributes (required, pattern, minlength, type) that validate form fields prior to submission.</dd>
+            <dt>Skip Link</dt><dd>A visually hidden anchor placed at the top of &lt;body&gt; that becomes visible on keyboard focus to bypass repeated navigation menus.</dd>
+            <dt>scope Attribute</dt><dd>Placed on &lt;th&gt; cells (col or row) to associate headers explicitly with their corresponding data cells in a table.</dd>
+            </dl>
+          </aside>
+        </div>
+        <div class="concept-cards">
+          <div class="concept-card"><h3>Logical Heading Hierarchy</h3><p>Every page uses one descriptive &lt;h1&gt; followed by nested &lt;h2&gt; and &lt;h3&gt; levels without skipping ranks, creating a dependable outline for both readers and crawlers.</p></div>
+          <div class="concept-card"><h3>Accessible Media &amp; Figures</h3><p>Informative images and inline SVGs carry concise alt text or &lt;title&gt; elements, paired inside &lt;figure&gt; with a contextual &lt;figcaption&gt;. Decorative visuals use empty alt=&quot;&quot; or aria-hidden=&quot;true&quot;.</p></div>
+          <div class="concept-card"><h3>Native Form Usability</h3><p>Every input pairs with an explicit &lt;label for=&quot;...&quot;&gt;, groups logically inside &lt;fieldset&gt; and &lt;legend&gt;, and links helper hints via aria-describedby for clarity on every device.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Visual Diagram -->
+    <section class="topic-section section-alt" id="diagram" aria-labelledby="h-diagram">
+      <div class="container">
+        <div class="sec-kicker">02 &middot; Architecture &amp; Mental Model</div>
+        <h2 id="h-diagram">Visual Overview</h2>
+        <figure class="diagram-figure" id="diagram-shot">
+          <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-html-t">
+  <title id="dg-html-t">HTML5 semantic document outline and parsing pipeline</title>
+  <rect width="880" height="310" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--svg-text)">Semantic HTML5 Landmarks &amp; Browser Parsing</text>
+  <text x="440" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">How meaningful tags power both visual layout and the Accessibility Tree</text>
+
+  <!-- Left: Landmark Wireframe -->
+  <rect x="40" y="78" width="420" height="202" rx="12" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="58" y="99" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--svg-accent)">&lt;body&gt; DOCUMENT OUTLINE</text>
+
+  <rect x="58" y="109" width="384" height="32" rx="6" fill="var(--svg-accent)"/>
+  <text x="250" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--svg-inv)">&lt;header&gt;  +  &lt;nav aria-label="..."&gt;</text>
+
+  <rect x="58" y="149" width="252" height="84" rx="6" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="184" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--svg-text)">&lt;main id="content"&gt;</text>
+  <rect x="72" y="179" width="106" height="42" rx="5" fill="var(--svg-bg)" stroke="var(--svg-accent)" stroke-dasharray="4 3"/>
+  <text x="125" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--svg-text)">&lt;article&gt;</text>
+  <rect x="190" y="179" width="106" height="42" rx="5" fill="var(--svg-bg)" stroke="var(--svg-accent)" stroke-dasharray="4 3"/>
+  <text x="243" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--svg-text)">&lt;section&gt;</text>
+
+  <rect x="320" y="149" width="122" height="84" rx="6" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)" stroke-width="1.5"/>
+  <text x="381" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--svg-text)">&lt;aside&gt;</text>
+  <text x="381" y="206" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="var(--svg-muted)">Sidebar info</text>
+
+  <rect x="58" y="241" width="384" height="26" rx="6" fill="#10201b"/>
+  <text x="250" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#e7f2ee">&lt;footer&gt; Metadata &amp; Links</text>
+
+  <!-- Connector Arrow -->
+  <defs>
+    <marker id="arr-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-accent)"/>
+    </marker>
+  </defs>
+  <line x1="466" y1="179" x2="514" y2="179" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#arr-h)"/>
+
+  <!-- Right: 3 Consumers -->
+  <rect x="522" y="78" width="318" height="58" rx="10" fill="var(--svg-panel-2)" stroke="var(--svg-accent)"/>
+  <text x="542" y="102" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-text)">1. DOM Tree (Browser + JS)</text>
+  <text x="542" y="121" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">Queryable node graph styled by CSS rules</text>
+
+  <rect x="522" y="150" width="318" height="58" rx="10" fill="var(--svg-panel)" stroke="var(--svg-accent)"/>
+  <text x="542" y="174" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-text)">2. Accessibility Tree (ARIA)</text>
+  <text x="542" y="193" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">Roles, labels &amp; landmarks for screen readers</text>
+
+  <rect x="522" y="222" width="318" height="58" rx="10" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)"/>
+  <text x="542" y="246" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-text)">3. Search Engines &amp; Readers</text>
+  <text x="542" y="265" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">Accurate indexing via headings, &lt;time&gt;, &lt;title&gt;</text>
+</svg>
+          <figcaption>Figure 2.1 — Semantic HTML5 landmark layout and how one source document feeds the DOM, Accessibility Tree, and search engines.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="topic-section" id="comparison" aria-labelledby="h-comparison">
+      <div class="container">
+        <div class="sec-kicker">03 &middot; Structured Breakdown</div>
+        <h2 id="h-comparison">Semantic HTML5 Elements vs Non-Semantic Alternatives</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Purpose</th><th scope="col">Avoid (Generic)</th><th scope="col">Prefer (Semantic HTML5)</th><th scope="col">Accessibility / SEO Benefit</th></tr></thead>
+            <tbody>
+            <tr><td>Primary page content</td><td>&lt;div id=&quot;content&quot;&gt;</td><td>&lt;main id=&quot;main-content&quot;&gt;</td><td>Exposes the main landmark; paired with skip links</td></tr>
+            <tr><td>Navigation links</td><td>&lt;div class=&quot;nav&quot;&gt;</td><td>&lt;nav aria-label=&quot;Primary&quot;&gt;</td><td>Announced as a navigation region; quick jump menu</td></tr>
+            <tr><td>Standalone article</td><td>&lt;div class=&quot;post&quot;&gt;</td><td>&lt;article&gt;</td><td>Identifies self-contained, distributable content</td></tr>
+            <tr><td>Expandable FAQ</td><td>&lt;div&gt; + JS toggle</td><td>&lt;details&gt; &amp; &lt;summary&gt;</td><td>Built-in Enter/Space toggle and expanded state</td></tr>
+            <tr><td>Clickable action</td><td>&lt;span onclick=&quot;...&quot;&gt;</td><td>&lt;button type=&quot;button&quot;&gt;</td><td>Native keyboard focus, role, and activation</td></tr>
+            <tr><td>Image with caption</td><td>&lt;div&gt; + &lt;p&gt;</td><td>&lt;figure&gt; &amp; &lt;figcaption&gt;</td><td>Programmatically binds caption text to the visual</td></tr>
+            <tr><td>Tabular dataset</td><td>Nested &lt;div&gt; rows</td><td>&lt;table&gt;, &lt;caption&gt;, &lt;th scope&gt;</td><td>Screen readers announce row/column headers per cell</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Evidence -->
+    <section class="topic-section section-alt" id="code-evidence" aria-labelledby="h-code">
+      <div class="container">
+        <div class="sec-kicker">04 &middot; Verified Code Evidence</div>
+        <h2 id="h-code">Annotated Code from the Working Demo</h2>
+        <p style="max-width:68ch;margin-bottom:22px;">Each snippet below is drawn directly from this portfolio&rsquo;s accompanying source files and matches the corresponding evidence block in <code>02_HTML_AnishKumal_250970552.docx</code>.</p>
+        <div class="evidence-stack">
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 2A — Skip Link, Landmarks &amp; Native Disclosure Accordion</h3>
+            <p>Core semantic scaffolding from Chitwan Tech Library delivering keyboard bypass navigation and zero-JS FAQs.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">HTML5</span> demos/html-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>&lt;a class=&quot;skip-link&quot; href=&quot;#main-content&quot;&gt;Skip to main library content&lt;/a&gt;
+...
+&lt;main id=&quot;main-content&quot;&gt;
+  &lt;section class=&quot;card&quot; id=&quot;faq&quot; aria-labelledby=&quot;faqHeading&quot;&gt;
+    &lt;h2 id=&quot;faqHeading&quot;&gt;Borrowing FAQ (No JavaScript Required)&lt;/h2&gt;
+    &lt;details open&gt;
+      &lt;summary&gt;How long may students keep a reference textbook?&lt;/summary&gt;
+      &lt;p&gt;Standard loans last 14 calendar days and may be renewed once if no
+         other student holds an active reservation.&lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Places a keyboard-focusable skip link as the first child of &lt;body&gt; pointing to &lt;main id=&quot;main-content&quot;&gt;, associates the FAQ &lt;section&gt; with its heading via aria-labelledby, and renders an initially expanded &lt;details open&gt; disclosure widget toggled natively by clicking or pressing Enter/Space on &lt;summary&gt;.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates WCAG 2.1 Bypass Blocks compliance, landmark scoping, and progressive enhancement — interactive FAQ toggling works reliably with zero JavaScript.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 2B — Accessible Data Table with Caption, Scope &amp; Footer</h3>
+            <p>Structured textbook catalogue table ensuring full readability for assistive technologies and narrow screens.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">HTML5</span> demos/html-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>&lt;div class=&quot;tbl-scroll&quot;&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Available web development textbooks (December 2026)&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Call No.&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Title&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Topic&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Copies&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;WD-101&lt;/th&gt;
+        &lt;td&gt;HTML &amp;amp; Accessibility Foundations&lt;/td&gt;
+        &lt;td&gt;HTML5&lt;/td&gt;
+        &lt;td&gt;4 / 5&lt;/td&gt;
+        &lt;td&gt;Available&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;
+        &lt;td colspan=&quot;3&quot;&gt;Total tracked copies&lt;/td&gt;
+        &lt;td colspan=&quot;2&quot;&gt;9 of 15 on shelf&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Separates header, body, and summary footer bands semantically, labels the table with &lt;caption&gt;, marks column headers with scope=&quot;col&quot; and each textbook&#x27;s call number with scope=&quot;row&quot;, and wraps the table in .tbl-scroll for horizontal scrolling on small phones.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates accessible tabular markup where a screen reader announces both &#x27;Title&#x27; and &#x27;WD-101&#x27; as a user navigates across cells, without breaking mobile layouts.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 2C — Constraint-Validated Form with Fieldset, Pattern &amp; ARIA</h3>
+            <p>Zero-JavaScript student textbook reservation inputs using native HTML5 validation rules.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">HTML5</span> demos/html-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Student Details&lt;/legend&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;stId&quot;&gt;
+      Student ID (9 digits)
+      &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;(required)&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;input id=&quot;stId&quot; name=&quot;studentId&quot; type=&quot;text&quot; required
+           pattern=&quot;[0-9]{9}&quot; aria-describedby=&quot;idHint&quot; placeholder=&quot;250970552&quot;&gt;
+    &lt;span class=&quot;hint&quot; id=&quot;idHint&quot;&gt;Enter exactly 9 numeric digits (e.g., 250970552).&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Groups student identity inputs under a &lt;fieldset&gt;/&lt;legend&gt;, binds the &lt;label&gt; explicitly to #stId, hides the decorative asterisk from speech engines while providing a spoken &#x27;(required)&#x27; span, enforces exactly nine numeric digits with pattern=&quot;[0-9]{9}&quot;, and links the helper text using aria-describedby=&quot;idHint&quot;.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates defensive, accessible form authoring and native HTML5 validation without writing a single line of validation JavaScript.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Demo -->
+    <section class="topic-section" id="live-demo" aria-labelledby="h-demo">
+      <div class="container">
+        <div class="sec-kicker">05 &middot; Working Example</div>
+        <h2 id="h-demo">Interactive Demonstration</h2>
+        <div class="demo-card">
+          <div class="demo-head">
+            <div>
+              <h3>Chitwan Tech Library — Pure HTML5 Portal</h3>
+              <p>A complete semantic library webpage with strictly 0 &lt;script&gt; tags — built solely with valid HTML5 and minimal styling.</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary" data-preview-toggle="preview-html" aria-expanded="false" aria-controls="preview-html"><span>Preview Inline</span></button>
+              <a class="btn btn-primary" href="demos/html-demo.html">Open Full Demo &#8599;</a>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-box">
+              <h4>How It Works</h4>
+              <p>The entire file contains zero JavaScript. Navigation uses fragment anchors inside &lt;nav&gt;, the reading spotlight pairs &lt;article&gt;, &lt;time&gt;, &lt;abbr&gt;, &lt;mark&gt;, &lt;blockquote&gt;, and &lt;figure&gt; containing an accessible inline SVG diagram, the catalogue uses &lt;table&gt; with explicit scope attributes, the sidebar contrasts &lt;meter&gt; and &lt;progress&gt; alongside a &lt;dl&gt; glossary, and the reservation form relies purely on native HTML5 constraint validation.</p>
+            </div>
+            <div class="demo-box">
+              <h4>What It Demonstrates</h4>
+              <p>Proves how much structure, accessibility, and interactivity HTML5 natively supplies before JavaScript is ever introduced — including keyboard skip links, expandable FAQs, autocomplete suggestions via &lt;datalist&gt;, grouped &lt;optgroup&gt; menus, and strict regex pattern checks.</p>
+            </div>
+            <div class="try-list">
+              <h4>Suggested Walkthrough (Try This)</h4>
+              <ol>
+              <li>Press the Tab key right after opening the page to reveal the hidden &#x27;Skip to main library content&#x27; link.</li>
+              <li>Click or press Space on the Borrowing FAQ &lt;details&gt; items to expand and collapse them without JavaScript.</li>
+              <li>Submit the Reserve a Textbook form while empty, then type an invalid 4-digit Student ID to inspect the browser&#x27;s native constraint validation tooltip.</li>
+              <li>Click inside &#x27;Preferred Study Topic&#x27; to test the native &lt;datalist&gt; dropdown suggestions.</li>
+              <li>Inspect the sidebar to compare &lt;meter&gt; (28/40 occupied seats) against &lt;progress&gt; (78% cataloguing completion).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="preview-drawer" id="preview-html" hidden>
+            <div class="preview-toolbar">
+              <span>Interactive inline preview &middot; <code>demos/html-demo.html</code></span>
+              <div class="preview-sizes" role="group" aria-label="Preview viewport width">
+                <button type="button" class="size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <iframe class="preview-frame" data-src="demos/html-demo.html" title="Chitwan Tech Library — Pure HTML5 Portal live preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Best Practices -->
+    <section class="topic-section section-alt" id="best-practices" aria-labelledby="h-bp">
+      <div class="container">
+        <div class="sec-kicker">06 &middot; Engineering Standards</div>
+        <h2 id="h-bp">Best Practices &amp; Key Takeaways</h2>
+        <div class="bp-grid">
+          <div class="bp-card"><h3>Always Declare DOCTYPE &amp; lang</h3><p>Start every file with &lt;!DOCTYPE html&gt; to avoid quirks mode and set lang=&quot;en&quot; on &lt;html&gt; so screen readers load the right pronunciation rules.</p></div>
+          <div class="bp-card"><h3>Include Responsive Viewport Meta</h3><p>Add &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt; so mobile browsers render at device width instead of zooming out.</p></div>
+          <div class="bp-card"><h3>Never Substitute Placeholders for Labels</h3><p>Placeholders disappear as soon as typing begins and are poorly supported by assistive tools; always render persistent &lt;label&gt; elements.</p></div>
+          <div class="bp-card"><h3>Use Buttons for Actions, Links for Navigation</h3><p>Reserve &lt;a&gt; for navigating to a URL or anchor and &lt;button&gt; for triggering in-page actions or submitting forms.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section class="topic-section" id="references" aria-labelledby="h-ref">
+      <div class="container">
+        <div class="sec-kicker">07 &middot; Sources</div>
+        <h2 id="h-ref">References</h2>
+        <ol class="ref-list">
+          <li>WHATWG (2026) HTML Living Standard. Available at: https://html.spec.whatwg.org/multipage/ (Accessed: December 2026).</li>
+          <li>W3C (2024) Web Content Accessibility Guidelines (WCAG) 2.2. Available at: https://www.w3.org/TR/WCAG22/ (Accessed: December 2026).</li>
+          <li>MDN Web Docs (2026) HTML elements reference &amp; Client-side form validation. Available at: https://developer.mozilla.org/en-US/docs/Web/HTML (Accessed: December 2026).</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Topic pagination">
+      <a class="pager-link" href="fullstack.html">
+        <span class="pager-dir">&larr; Previous Topic</span>
+        <span class="pager-title">01. Full Stack Development</span>
+      </a>
+      <a class="pager-link is-next" href="css.html">
+        <span class="pager-dir">Next Topic &rarr;</span>
+        <span class="pager-title">03. CSS3</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">HTML5 Portfolio Section</h3>
+      <p class="footer-desc">Structuring accessible, semantic web documents with clean HTML5 markup.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

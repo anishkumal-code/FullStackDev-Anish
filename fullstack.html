@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An end-to-end overview of how client interfaces, server-side application logic, APIs, and persistent databases collaborate to deliver dynamic, secure web applications.">
+  <title>Full Stack Development — Anish Kumal | CET138</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html" aria-current="page">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Topic 01: Full Stack Development</span>
+          </nav>
+          <a class="btn btn-ghost" href="index.html">&larr; Back to Home</a>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Section 01 of 05 &middot; 20 Marks</span>
+            <h1>What is Full Stack Development?</h1>
+            <p class="hero-lead">An end-to-end overview of how client interfaces, server-side application logic, APIs, and persistent databases collaborate to deliver dynamic, secure web applications.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="demos/fullstack-demo.html">Launch Live Demo &#8599;</a>
+              <a class="btn btn-secondary" href="#code-evidence">Jump to Code Evidence</a>
+            </div>
+          </div>
+
+          <aside class="outcome-box" aria-label="Key topics covered">
+            <h2>What This Page Demonstrates</h2>
+            <ul class="outcome-list">
+            <li>Explain the responsibilities of presentation, application, and data tiers.</li>
+            <li>Distinguish client-side rendering from server-side validation and routing.</li>
+            <li>Map user actions (CRUD) to HTTP verbs, status codes, and SQL queries.</li>
+            <li>Demonstrate an end-to-end ticket workflow via an offline 3-tier simulator.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="subnav-strip">
+      <div class="container">
+        <nav class="subnav-pills" aria-label="On this page">
+          <a href="#concepts">1. Core Concepts</a>
+          <a href="#diagram">2. Visual Diagram</a>
+          <a href="#comparison">3. Comparison</a>
+          <a href="#code-evidence">4. Code Evidence</a>
+          <a href="#live-demo">5. Live Example</a>
+          <a href="#best-practices">6. Best Practices</a>
+          <a href="#references">7. References</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section class="topic-section" id="concepts" aria-labelledby="h-concepts">
+      <div class="container">
+        <div class="sec-kicker">01 &middot; Understanding the Concept</div>
+        <h2 id="h-concepts">Core Theory &amp; Practical Role</h2>
+        <div class="prose-grid">
+          <div>
+          <p>Full stack development refers to the practice of designing, engineering, testing, and maintaining every layer of a modern web application — from the interactive user interface rendered inside a web browser down to the server-side business logic and the database that persists records safely over time. Rather than isolating a developer strictly inside visual markup or strictly inside backend infrastructure, full stack fluency enables an engineer to trace a single feature across the entire request–response lifecycle and diagnose where a bottleneck or defect originates.</p>
+          <p>In production systems, this separation of concerns is commonly organised as a three-tier architecture. The presentation tier (frontend) runs on the user&#x27;s device using HTML, CSS, and JavaScript to capture input and render state. The application tier (backend) runs on a controlled server — often using Node.js with Express, Python with Django/FastAPI, Java, or PHP — to enforce authentication, authorise actions, validate input, and orchestrate workflows. The data tier (database) stores structured or document-oriented records durably in engines such as PostgreSQL, MySQL, or MongoDB.</p>
+          <p>Because the browser executes on untrusted client hardware, full stack engineers never rely solely on frontend checks for security or data integrity. Client-side validation exists to provide instant usability feedback, whereas the backend API acts as the single authoritative gatekeeper that rejects malformed payloads (for example, returning HTTP 400 Bad Request) and binds query parameters safely before touching the database.</p>
+          </div>
+          <aside class="key-terms" aria-label="Key terminology">
+            <h3>Key Terminology</h3>
+            <dl>
+            <dt>Client–Server Model</dt><dd>Communication pattern where a browser sends structured HTTP requests and a server returns responses with status codes and payloads.</dd>
+            <dt>REST API</dt><dd>Architectural style that exposes application resources (such as /api/tickets) via standard HTTP methods (GET, POST, PATCH, DELETE) and JSON.</dd>
+            <dt>CRUD</dt><dd>The four fundamental data lifecycle operations: Create, Read, Update, and Delete.</dd>
+            <dt>Parameterised Query</dt><dd>An SQL statement using placeholders ($1, $2) instead of string concatenation to prevent SQL injection attacks.</dd>
+            <dt>Stateless HTTP</dt><dd>Each HTTP request carries all information required to process it; continuity is maintained with tokens, sessions, or cookies.</dd>
+            </dl>
+          </aside>
+        </div>
+        <div class="concept-cards">
+          <div class="concept-card"><h3>1. Presentation Tier (Frontend)</h3><p>Translates application state into accessible, responsive views using semantic HTML5, CSS3, Bootstrap, and JavaScript. Sends asynchronous requests and reflects loading, success, and error states clearly.</p></div>
+          <div class="concept-card"><h3>2. Application Tier (Backend)</h3><p>Exposes API endpoints, executes business rules, validates every incoming payload, handles authentication and secrets via environment variables, and maps exceptions to clear HTTP status codes.</p></div>
+          <div class="concept-card"><h3>3. Data Tier (Database)</h3><p>Guarantees persistent, consistent, and fast storage. Relational databases (PostgreSQL, MySQL) enforce schemas and foreign keys, while document stores (MongoDB) accommodate flexible JSON-like records.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Visual Diagram -->
+    <section class="topic-section section-alt" id="diagram" aria-labelledby="h-diagram">
+      <div class="container">
+        <div class="sec-kicker">02 &middot; Architecture &amp; Mental Model</div>
+        <h2 id="h-diagram">Visual Overview</h2>
+        <figure class="diagram-figure" id="diagram-shot">
+          <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-fs-t">
+  <title id="dg-fs-t">Three-tier full stack request and response lifecycle</title>
+  <rect width="880" height="320" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--svg-text)">Three-Tier Full Stack Request &amp; Response Lifecycle</text>
+  <text x="440" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">How CampusDesk routes a user action from browser UI through the API to persistent storage</text>
+
+  <!-- Tier 1: Client -->
+  <rect x="36" y="84" width="220" height="176" rx="12" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="2"/>
+  <rect x="52" y="98" width="110" height="22" rx="11" fill="var(--svg-accent)"/>
+  <text x="107" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="var(--svg-inv)">TIER 1 · CLIENT</text>
+  <text x="146" y="145" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="var(--svg-text)">Browser Frontend</text>
+  <text x="146" y="168" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">HTML5 · CSS3 · Bootstrap</text>
+  <text x="146" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">JavaScript (DOM / UI)</text>
+  <rect x="56" y="206" width="180" height="36" rx="7" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
+  <text x="146" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--svg-text)">Forms, State &amp; Rendering</text>
+
+  <!-- Tier 2: API -->
+  <rect x="330" y="84" width="220" height="176" rx="12" fill="var(--svg-panel)" stroke="var(--svg-accent)" stroke-width="2"/>
+  <rect x="346" y="98" width="110" height="22" rx="11" fill="var(--svg-accent)"/>
+  <text x="401" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="var(--svg-inv)">TIER 2 · SERVER</text>
+  <text x="440" y="145" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="var(--svg-text)">Application / REST API</text>
+  <text x="440" y="168" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">Node.js / Express (or Python)</text>
+  <text x="440" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">Routing, Auth &amp; Validation</text>
+  <rect x="350" y="206" width="180" height="36" rx="7" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
+  <text x="440" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--svg-text)">Business Rules &amp; Errors</text>
+
+  <!-- Tier 3: Database -->
+  <rect x="624" y="84" width="220" height="176" rx="12" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)" stroke-width="2"/>
+  <rect x="640" y="98" width="110" height="22" rx="11" fill="var(--svg-warm-stroke)"/>
+  <text x="695" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">TIER 3 · DATA</text>
+  <text x="734" y="145" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="var(--svg-text)">Database Engine</text>
+  <text x="734" y="168" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">PostgreSQL / MySQL / SQLite</text>
+  <text x="734" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">(or NoSQL: MongoDB)</text>
+  <rect x="644" y="206" width="180" height="36" rx="7" fill="var(--svg-bg)" stroke="var(--svg-warm-stroke)"/>
+  <text x="734" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--svg-text)">Durable Tables &amp; Indexes</text>
+
+  <!-- Forward Arrows -->
+  <defs>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-accent)"/>
+    </marker>
+    <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-warm-stroke)"/>
+    </marker>
+  </defs>
+
+  <line x1="258" y1="142" x2="326" y2="142" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#arr-a)"/>
+  <text x="292" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--svg-accent)">HTTP</text>
+  <text x="292" y="131" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" fill="var(--svg-muted)">JSON Req</text>
+
+  <line x1="552" y1="142" x2="620" y2="142" stroke="var(--svg-warm-stroke)" stroke-width="2.5" marker-end="url(#arr-w)"/>
+  <text x="586" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--svg-warm-stroke)">SQL</text>
+  <text x="586" y="131" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" fill="var(--svg-muted)">$1, $2</text>
+
+  <!-- Return Arrows -->
+  <line x1="620" y1="202" x2="552" y2="202" stroke="var(--svg-warm-stroke)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-w)"/>
+  <text x="587" y="218" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" fill="var(--svg-muted)">Rows / ID</text>
+
+  <line x1="326" y1="202" x2="258" y2="202" stroke="var(--svg-accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-a)"/>
+  <text x="293" y="218" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" fill="var(--svg-muted)">201 / JSON</text>
+
+  <!-- Bottom note strip -->
+  <rect x="36" y="276" width="808" height="28" rx="6" fill="var(--svg-panel)"/>
+  <text x="440" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--svg-muted)">CRUD Mapping:  CREATE &rarr; POST (201)   |   READ &rarr; GET (200)   |   UPDATE &rarr; PATCH (200)   |   DELETE &rarr; DELETE (200)</text>
+</svg>
+          <figcaption>Figure 1.1 — Three-tier full stack architecture showing request flow, return payloads, and CRUD-to-HTTP mapping.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="topic-section" id="comparison" aria-labelledby="h-comparison">
+      <div class="container">
+        <div class="sec-kicker">03 &middot; Structured Breakdown</div>
+        <h2 id="h-comparison">Comparing the Three Full Stack Tiers</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Frontend (Presentation)</th><th scope="col">Backend (Application)</th><th scope="col">Database (Data Tier)</th></tr></thead>
+            <tbody>
+            <tr><td>Execution Environment</td><td>User&#x27;s web browser (desktop or mobile)</td><td>Web / application server (cloud or VM)</td><td>Dedicated database server or managed service</td></tr>
+            <tr><td>Core Technologies</td><td>HTML5, CSS3, Bootstrap, JavaScript, React</td><td>Node.js / Express, Python, PHP, Java, C#</td><td>PostgreSQL, MySQL, SQLite, MongoDB</td></tr>
+            <tr><td>Primary Responsibility</td><td>Layout, accessibility, interactivity, UX feedback</td><td>Routing, validation, auth, business logic</td><td>Durable storage, indexing, queries, ACID safety</td></tr>
+            <tr><td>Trust Boundary</td><td>Untrusted (code is visible and editable by user)</td><td>Trusted (enforces rules and holds secrets)</td><td>Strictly isolated (accessible only via backend)</td></tr>
+            <tr><td>Example in CampusDesk</td><td>Ticket submission form &amp; live status cards</td><td>dispatchRequest() route &amp; validation logic</td><td>tickets table persisted via localStorage</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Evidence -->
+    <section class="topic-section section-alt" id="code-evidence" aria-labelledby="h-code">
+      <div class="container">
+        <div class="sec-kicker">04 &middot; Verified Code Evidence</div>
+        <h2 id="h-code">Annotated Code from the Working Demo</h2>
+        <p style="max-width:68ch;margin-bottom:22px;">Each snippet below is drawn directly from this portfolio&rsquo;s accompanying source files and matches the corresponding evidence block in <code>01_Full_Stack_Development_AnishKumal_250970552.docx</code>.</p>
+        <div class="evidence-stack">
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 1A — Server-Side Validation &amp; Parameterised INSERT Trace</h3>
+            <p>From CampusDesk&#x27;s simulated Express controller showing how a POST request is validated before creating a row and returning HTTP 201.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/fullstack-demo.js</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>if (method === &#x27;POST&#x27; &amp;&amp; endpoint === &#x27;/api/tickets&#x27;) {
+  if (!payload.title || payload.title.trim().length &lt; 4) {
+    return {
+      ok: false,
+      status: &#x27;400 Bad Request&#x27;,
+      res: JSON.stringify({ error: &#x27;Validation failed: title must be at least 4 characters.&#x27; }, null, 2)
+    };
+  }
+  var nextId = tickets.reduce(function (m, t) { return Math.max(m, t.id); }, 100) + 1;
+  var record = {
+    id: nextId,
+    title: payload.title.trim(),
+    category: payload.category,
+    priority: payload.priority,
+    reporter: (payload.reporter || &#x27;Student&#x27;).trim(),
+    status: &#x27;Open&#x27;,
+    createdAt: &#x27;2026-12-16&#x27;
+  };
+  tickets.unshift(record);
+  writeDB(tickets);</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Intercepts incoming POST requests to /api/tickets, trims whitespace, checks that the ticket title contains at least four characters, and otherwise immediately aborts with an HTTP 400 Bad Request JSON error without modifying stored records. When valid, it assigns a sequential primary key, forces the initial status to &#x27;Open&#x27; on the server, prepends the record, and persists it via writeDB().</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates authoritative backend validation, clean REST status-code semantics (400 vs 201), and defensive server defaults — the client cannot forge a ticket&#x27;s ID or initial &#x27;Resolved&#x27; status because the application tier assigns those fields.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 1B — Simulated Express Route &amp; Parameterised SQL Contract</h3>
+            <p>The real backend and SQL pattern surfaced in CampusDesk&#x27;s Network Inspector whenever a user creates a ticket.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">SQL / JS</span> demos/fullstack-demo.js (Express &amp; SQL view)</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>// Express.js route handler (Node.js backend pattern)
+app.post(&quot;/api/tickets&quot;, async (req, res) =&gt; {
+  const { title, category, priority, reporter } = req.body;
+  const result = await db.query(
+    &quot;INSERT INTO tickets (title, category, priority, reporter, status) VALUES ($1,$2,$3,$4,$5) RETURNING *&quot;,
+    [title, category, priority, reporter, &quot;Open&quot;]
+  );
+  res.status(201).json({ data: result.rows[0] });
+});</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Destructures expected fields from the parsed JSON body, executes an asynchronous database INSERT passing user values as a separate parameter array ($1–$5), retrieves the newly inserted row with RETURNING *, and returns HTTP 201 Created to the client.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates protection against SQL injection via parameterised queries, explicit field allow-listing (preventing mass-assignment of unexpected columns), and RESTful response design.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 1C — Resilient Fault Handling &amp; Client State Sync</h3>
+            <p>Event delegation and unified request runner that updates UI feedback, inspector tabs, and active tier indicators together.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/fullstack-demo.js</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>function runCall(method, endpoint, payload, okMsg) {
+  var trace = dispatchRequest(method, endpoint, payload);
+  renderInspector(method, endpoint, trace);
+  renderTickets();
+  if (trace.ok) {
+    pulseTiers([
+      { node: els.tierClient, text: &#x27;Sent &#x27; + method + &#x27; JSON&#x27; },
+      { node: els.tierApi, text: &#x27;Returned &#x27; + trace.status },
+      { node: els.tierDb, text: tickets.length + &#x27; rows persisted&#x27; }
+    ], false);
+    if (okMsg) showAlert(okMsg, false);
+  } else {
+    pulseTiers([
+      { node: els.tierClient, text: &#x27;Sent &#x27; + method + &#x27; JSON&#x27; },
+      { node: els.tierApi, text: trace.status, err: true }
+    ], true);
+    showAlert(trace.status + &#x27; — inspect the HTTP Response tab for details.&#x27;, true);
+  }
+}</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Routes every GET, POST, PATCH, and DELETE call through a single pipeline that renders the HTTP/SQL inspector, refreshes both the frontend card list and database table, highlights each participating tier, and displays an accessible status banner when a request succeeds or fails.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates unidirectional data flow, graceful degradation on HTTP 400/503 faults (notice Tier 3 is skipped when the API rejects a call), and clean separation between transport logic and DOM rendering.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Demo -->
+    <section class="topic-section" id="live-demo" aria-labelledby="h-demo">
+      <div class="container">
+        <div class="sec-kicker">05 &middot; Working Example</div>
+        <h2 id="h-demo">Interactive Demonstration</h2>
+        <div class="demo-card">
+          <div class="demo-head">
+            <div>
+              <h3>CampusDesk — IT Support Ticket Simulator</h3>
+              <p>Interactive 3-tier CRUD web app demonstrating Client UI, Express REST API traces, and a live SQL table — 100% offline.</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary" data-preview-toggle="preview-fullstack" aria-expanded="false" aria-controls="preview-fullstack"><span>Preview Inline</span></button>
+              <a class="btn btn-primary" href="demos/fullstack-demo.html">Open Full Demo &#8599;</a>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-box">
+              <h4>How It Works</h4>
+              <p>Because a Canvas ZIP submission runs locally without a live Node.js or PostgreSQL server, CampusDesk implements an authentic in-browser simulation of the three-tier pipeline. The left panel acts as the frontend presentation UI; submitting a ticket, filtering, advancing status, or deleting invokes dispatchRequest(), which validates payloads and produces the exact HTTP request headers, JSON response body, Express.js route code, and parameterised SQL statement. Records persist inside localStorage under the key ak-v2-campusdesk-db.</p>
+            </div>
+            <div class="demo-box">
+              <h4>What It Demonstrates</h4>
+              <p>It shows every stage of a full stack lifecycle side by side: CRUD operations mapped to POST/GET/PATCH/DELETE, server-side 400 validation errors, simulated 503 database outages, visual tier highlighting, and instant synchronization between the user-facing ticket list and the underlying relational table.</p>
+            </div>
+            <div class="try-list">
+              <h4>Suggested Walkthrough (Try This)</h4>
+              <ol>
+              <li>Enter a short 2-letter summary (e.g., &#x27;Hi&#x27;) and click Submit Ticket (POST) — observe the HTTP 400 Bad Request rejection and confirm the database row count stays unchanged.</li>
+              <li>Submit a valid ticket such as &#x27;Router offline in Lab 1&#x27;, then switch across the HTTP Req, HTTP Res, Express Route, and SQL Query tabs to inspect each layer.</li>
+              <li>Click &#x27;Advance Status (PATCH)&#x27; on any ticket to cycle Open -&gt; In Progress -&gt; Resolved and watch both the badge and the SQL table update.</li>
+              <li>Tick &#x27;Simulate HTTP 503 server fault&#x27; and attempt another action to see how the UI preserves existing data and flags the API tier.</li>
+              <li>Click the status filter chips (Open, In Progress, Resolved) to trigger filtered GET queries, then refresh the page to confirm persistence.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="preview-drawer" id="preview-fullstack" hidden>
+            <div class="preview-toolbar">
+              <span>Interactive inline preview &middot; <code>demos/fullstack-demo.html</code></span>
+              <div class="preview-sizes" role="group" aria-label="Preview viewport width">
+                <button type="button" class="size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <iframe class="preview-frame" data-src="demos/fullstack-demo.html" title="CampusDesk — IT Support Ticket Simulator live preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Best Practices -->
+    <section class="topic-section section-alt" id="best-practices" aria-labelledby="h-bp">
+      <div class="container">
+        <div class="sec-kicker">06 &middot; Engineering Standards</div>
+        <h2 id="h-bp">Best Practices &amp; Key Takeaways</h2>
+        <div class="bp-grid">
+          <div class="bp-card"><h3>Validate on Both Sides</h3><p>Use client-side validation for quick user guidance, but always re-validate and sanitise inputs on the backend server before writing to storage.</p></div>
+          <div class="bp-card"><h3>Keep Secrets Off the Client</h3><p>API keys, database credentials, and JWT signing secrets must live in server-side environment variables, never in shipped JavaScript.</p></div>
+          <div class="bp-card"><h3>Use Meaningful HTTP Codes</h3><p>Return accurate status codes (200 OK, 201 Created, 400 Bad Request, 401 Unauthorised, 404 Not Found, 503 Unavailable) so clients handle outcomes predictably.</p></div>
+          <div class="bp-card"><h3>Version Control &amp; Environments</h3><p>Track code with Git feature branches, separate development from production databases, and automate testing before deployment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section class="topic-section" id="references" aria-labelledby="h-ref">
+      <div class="container">
+        <div class="sec-kicker">07 &middot; Sources</div>
+        <h2 id="h-ref">References</h2>
+        <ol class="ref-list">
+          <li>Fielding, R. T. (2000) Architectural Styles and the Design of Network-based Software Architectures. PhD thesis, University of California, Irvine.</li>
+          <li>MDN Web Docs (2026) An overview of HTTP &amp; HTTP response status codes. Available at: https://developer.mozilla.org/en-US/docs/Web/HTTP (Accessed: December 2026).</li>
+          <li>OWASP Foundation (2025) OWASP SQL Injection Prevention Cheat Sheet. Available at: https://cheatsheetseries.owasp.org/ (Accessed: December 2026).</li>
+          <li>Express.js Documentation (2026) Routing &amp; Error Handling Guide. Available at: https://expressjs.com/ (Accessed: December 2026).</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Topic pagination">
+      <a class="pager-link" href="index.html">
+        <span class="pager-dir">&larr; Back to</span>
+        <span class="pager-title">Portfolio Home</span>
+      </a>
+      <a class="pager-link is-next" href="html.html">
+        <span class="pager-dir">Next Topic &rarr;</span>
+        <span class="pager-title">02. HTML5</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">Full Stack Development</h3>
+      <p class="footer-desc">Connecting frontend interfaces, backend APIs, and database layers into one workflow.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

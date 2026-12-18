@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accelerating consistent, mobile-first, accessible interfaces using Bootstrap 5.3.9&#x27;s 12-column grid, utility classes, pre-built interactive components, and native color modes.">
+  <title>Bootstrap Framework — Anish Kumal | CET138</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Topic 04: Bootstrap Framework</span>
+          </nav>
+          <a class="btn btn-ghost" href="index.html">&larr; Back to Home</a>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Section 04 of 05 &middot; 20 Marks</span>
+            <h1>Bootstrap 5.3 — Responsive UI Framework</h1>
+            <p class="hero-lead">Accelerating consistent, mobile-first, accessible interfaces using Bootstrap 5.3.9&#x27;s 12-column grid, utility classes, pre-built interactive components, and native color modes.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="demos/bootstrap-demo.html">Launch Live Demo &#8599;</a>
+              <a class="btn btn-secondary" href="#code-evidence">Jump to Code Evidence</a>
+            </div>
+          </div>
+
+          <aside class="outcome-box" aria-label="Key topics covered">
+            <h2>What This Page Demonstrates</h2>
+            <ul class="outcome-list">
+            <li>Explain how Bootstrap accelerates responsive, consistent UI development.</li>
+            <li>Apply containers, rows, 12-column grids, and mobile-first breakpoints accurately.</li>
+            <li>Combine accessible Bootstrap JS components (Modal, Carousel, Toast, Offcanvas, Accordion).</li>
+            <li>Evaluate Bootstrap versus hand-written CSS and override tokens cleanly using CSS variables.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="subnav-strip">
+      <div class="container">
+        <nav class="subnav-pills" aria-label="On this page">
+          <a href="#concepts">1. Core Concepts</a>
+          <a href="#diagram">2. Visual Diagram</a>
+          <a href="#comparison">3. Comparison</a>
+          <a href="#code-evidence">4. Code Evidence</a>
+          <a href="#live-demo">5. Live Example</a>
+          <a href="#best-practices">6. Best Practices</a>
+          <a href="#references">7. References</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section class="topic-section" id="concepts" aria-labelledby="h-concepts">
+      <div class="container">
+        <div class="sec-kicker">01 &middot; Understanding the Concept</div>
+        <h2 id="h-concepts">Core Theory &amp; Practical Role</h2>
+        <div class="prose-grid">
+          <div>
+          <p>Bootstrap is a widely adopted open-source frontend CSS and JavaScript framework designed to help teams build responsive, mobile-first websites rapidly with consistent visual polish and tested accessibility behaviour. In Bootstrap 5 (specifically version 5.3.9 bundled locally in this portfolio), legacy jQuery dependencies have been completely removed in favour of modular vanilla JavaScript powered by Popper.js inside bootstrap.bundle.min.js.</p>
+          <p>At the heart of Bootstrap is a Flexbox-based 12-column responsive grid paired with six mobile-first breakpoints: xs (&lt;576px), sm (≥576px), md (≥768px), lg (≥992px), xl (≥1200px), and xxl (≥1400px). Wrapping content inside .container, .row, and column classes (or shorthand such as row-cols-1 row-cols-md-2 row-cols-lg-3 g-4) handles gutters, alignment, and stacking automatically. Alongside the grid, Bootstrap provides a rich utility API for spacing (p-3, mb-4), Flexbox (d-flex, justify-content-between), typography (fw-bold), and display toggles (d-none d-lg-inline-flex).</p>
+          <p>Bootstrap 5.3 also introduces native color modes via the data-bs-theme=&quot;dark&quot; attribute on &lt;html&gt;, backed by semantic CSS variables such as --bs-primary, bg-body, and text-body-secondary. Rather than fighting the framework with fragile overrides or shipping a generic default-blue look, developers customise --bs-primary to match their brand palette (editorial emerald #0f766e here) and bundle files locally so offline submissions never break if a CDN is unreachable.</p>
+          </div>
+          <aside class="key-terms" aria-label="Key terminology">
+            <h3>Key Terminology</h3>
+            <dl>
+            <dt>Mobile-First Grid</dt><dd>Columns default to full width on small screens and expand into multi-column rows as min-width breakpoints are crossed.</dd>
+            <dt>Utility Class</dt><dd>A single-purpose helper class such as p-3, shadow-sm, or gap-2 that applies predictable spacing or layout styling without extra CSS.</dd>
+            <dt>Data Attributes</dt><dd>Declarative HTML hooks like data-bs-toggle=&quot;modal&quot; and data-bs-target=&quot;#regModal&quot; that trigger Bootstrap JS widgets without custom boilerplate.</dd>
+            <dt>data-bs-theme</dt><dd>Bootstrap 5.3 attribute toggling semantic light and dark CSS variables across cards, modals, navbars, forms, and tables.</dd>
+            <dt>bootstrap.bundle.min.js</dt><dd>Pre-packaged Bootstrap script including Popper.js for positioning dropdowns, tooltips, and popovers.</dd>
+            </dl>
+          </aside>
+        </div>
+        <div class="concept-cards">
+          <div class="concept-card"><h3>Rapid Prototyping &amp; Consistency</h3><p>Pre-tested components (Navbar, Carousel, Modal, Offcanvas, Accordion, Toast) include ARIA attributes, keyboard focus trapping, and Escape-key dismissal automatically.</p></div>
+          <div class="concept-card"><h3>Clean Token Customisation</h3><p>Overriding --bs-primary and --bs-body-font-family aligns Bootstrap with a custom brand identity while keeping the core minified stylesheet completely untouched.</p></div>
+          <div class="concept-card"><h3>Honest Tradeoffs</h3><p>Shipping the full framework adds payload (~232 KB minified CSS + ~80 KB JS here, ~45 KB gzipped) compared to bespoke CSS. For large bespoke marketing sites, developers import only needed Sass partials or write pure CSS.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Visual Diagram -->
+    <section class="topic-section section-alt" id="diagram" aria-labelledby="h-diagram">
+      <div class="container">
+        <div class="sec-kicker">02 &middot; Architecture &amp; Mental Model</div>
+        <h2 id="h-diagram">Visual Overview</h2>
+        <figure class="diagram-figure" id="diagram-shot">
+          <svg viewBox="0 0 880 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-bs-t">
+  <title id="dg-bs-t">Bootstrap 5.3 mobile-first breakpoints and 12-column grid</title>
+  <rect width="880" height="315" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--svg-text)">Bootstrap 5.3.9 Breakpoints &amp; 12-Column Grid</text>
+  <text x="440" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">Mobile-first min-width tiers scaling cleanly from 1 column on phones to 3 columns on desktop</text>
+
+  <!-- 6 Breakpoint Pills -->
+  <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="40" y="76" width="126" height="44" rx="8" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)"/>
+    <text x="103" y="96" font-size="12" font-weight="700" fill="var(--svg-text)">xs</text>
+    <text x="103" y="112" font-size="10" fill="var(--svg-muted)">&lt; 576px</text>
+
+    <rect x="175" y="76" width="126" height="44" rx="8" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
+    <text x="238" y="96" font-size="12" font-weight="700" fill="var(--svg-text)">sm</text>
+    <text x="238" y="112" font-size="10" fill="var(--svg-muted)">&ge; 576px</text>
+
+    <rect x="310" y="76" width="126" height="44" rx="8" fill="var(--svg-panel-2)" stroke="var(--svg-accent)"/>
+    <text x="373" y="96" font-size="12" font-weight="700" fill="var(--svg-text)">md</text>
+    <text x="373" y="112" font-size="10" fill="var(--svg-muted)">&ge; 768px</text>
+
+    <rect x="445" y="76" width="126" height="44" rx="8" fill="var(--svg-panel-2)" stroke="var(--svg-accent)"/>
+    <text x="508" y="96" font-size="12" font-weight="700" fill="var(--svg-text)">lg</text>
+    <text x="508" y="112" font-size="10" fill="var(--svg-muted)">&ge; 992px</text>
+
+    <rect x="580" y="76" width="126" height="44" rx="8" fill="var(--svg-accent)"/>
+    <text x="643" y="96" font-size="12" font-weight="700" fill="var(--svg-inv)">xl</text>
+    <text x="643" y="112" font-size="10" fill="var(--svg-inv)">&ge; 1200px</text>
+
+    <rect x="715" y="76" width="125" height="44" rx="8" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
+    <text x="777" y="96" font-size="12" font-weight="700" fill="var(--svg-text)">xxl</text>
+    <text x="777" y="112" font-size="10" fill="var(--svg-muted)">&ge; 1400px</text>
+  </g>
+
+  <!-- 12 base columns -->
+  <text x="40" y="146" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="var(--svg-muted)">12-COLUMN FLEXBOX TRACK (.row)</text>
+  <g fill="var(--svg-panel)" stroke="var(--svg-stroke)" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+    <rect x="40" y="154" width="60" height="24" rx="4"/><text x="70" y="170" fill="var(--svg-muted)" stroke="none">1</text>
+    <rect x="107" y="154" width="60" height="24" rx="4"/><text x="137" y="170" fill="var(--svg-muted)" stroke="none">2</text>
+    <rect x="174" y="154" width="60" height="24" rx="4"/><text x="204" y="170" fill="var(--svg-muted)" stroke="none">3</text>
+    <rect x="241" y="154" width="60" height="24" rx="4"/><text x="271" y="170" fill="var(--svg-muted)" stroke="none">4</text>
+    <rect x="308" y="154" width="60" height="24" rx="4"/><text x="338" y="170" fill="var(--svg-muted)" stroke="none">5</text>
+    <rect x="375" y="154" width="60" height="24" rx="4"/><text x="405" y="170" fill="var(--svg-muted)" stroke="none">6</text>
+    <rect x="442" y="154" width="60" height="24" rx="4"/><text x="472" y="170" fill="var(--svg-muted)" stroke="none">7</text>
+    <rect x="509" y="154" width="60" height="24" rx="4"/><text x="539" y="170" fill="var(--svg-muted)" stroke="none">8</text>
+    <rect x="576" y="154" width="60" height="24" rx="4"/><text x="606" y="170" fill="var(--svg-muted)" stroke="none">9</text>
+    <rect x="643" y="154" width="60" height="24" rx="4"/><text x="673" y="170" fill="var(--svg-muted)" stroke="none">10</text>
+    <rect x="710" y="154" width="60" height="24" rx="4"/><text x="740" y="170" fill="var(--svg-muted)" stroke="none">11</text>
+    <rect x="777" y="154" width="63" height="24" rx="4"/><text x="808" y="170" fill="var(--svg-muted)" stroke="none">12</text>
+  </g>
+
+  <!-- Example row-cols / col spans -->
+  <rect x="40" y="190" width="261" height="38" rx="7" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="170" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-text)">col-lg-4 (Card 1)</text>
+  <rect x="308" y="190" width="261" height="38" rx="7" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="438" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-text)">col-lg-4 (Card 2)</text>
+  <rect x="576" y="190" width="264" height="38" rx="7" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="708" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-text)">col-lg-4 (Card 3)</text>
+
+  <rect x="40" y="240" width="529" height="36" rx="7" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)"/>
+  <text x="304" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-text)">col-md-8 (Primary Content Area)</text>
+  <rect x="576" y="240" width="264" height="36" rx="7" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
+  <text x="708" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-text)">col-md-4 (Sidebar)</text>
+
+  <text x="440" y="298" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="var(--svg-muted)">On screens below the specified breakpoint, columns automatically stack to 100% width (12/12).</text>
+</svg>
+          <figcaption>Figure 4.1 — Bootstrap 5.3.9&#x27;s six mobile-first breakpoints and how the 12-column Flexbox track adapts across viewports.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="topic-section" id="comparison" aria-labelledby="h-comparison">
+      <div class="container">
+        <div class="sec-kicker">03 &middot; Structured Breakdown</div>
+        <h2 id="h-comparison">Bootstrap 5.3 Breakpoints &amp; Custom CSS Comparison</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Infix</th><th scope="col">Min Viewport</th><th scope="col">Container Max-Width</th><th scope="col">Typical Device</th><th scope="col">Grid Example in EventHub</th></tr></thead>
+            <tbody>
+            <tr><td>(none / xs)</td><td>&lt; 576px</td><td>100%</td><td>Portrait phones</td><td>row-cols-1 (1 card per row)</td></tr>
+            <tr><td>sm</td><td>≥ 576px</td><td>540px</td><td>Landscape phones</td><td>d-sm-inline-flex badge swap</td></tr>
+            <tr><td>md</td><td>≥ 768px</td><td>720px</td><td>Tablets</td><td>row-cols-md-2 (2 cards per row)</td></tr>
+            <tr><td>lg</td><td>≥ 992px</td><td>960px</td><td>Laptops</td><td>navbar-expand-lg &amp; row-cols-lg-3</td></tr>
+            <tr><td>xl</td><td>≥ 1200px</td><td>1140px</td><td>Desktop monitors</td><td>Balanced reading width &amp; toolbar</td></tr>
+            <tr><td>xxl</td><td>≥ 1400px</td><td>1320px</td><td>Wide displays</td><td>Centered max-width container</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Evidence -->
+    <section class="topic-section section-alt" id="code-evidence" aria-labelledby="h-code">
+      <div class="container">
+        <div class="sec-kicker">04 &middot; Verified Code Evidence</div>
+        <h2 id="h-code">Annotated Code from the Working Demo</h2>
+        <p style="max-width:68ch;margin-bottom:22px;">Each snippet below is drawn directly from this portfolio&rsquo;s accompanying source files and matches the corresponding evidence block in <code>04_Bootstrap_Framework_AnishKumal_250970552.docx</code>.</p>
+        <div class="evidence-stack">
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 4A — Live Responsive Breakpoint Badge Using Display Utilities</h3>
+            <p>From ISMT EventHub&#x27;s navbar: pure Bootstrap utility classes detect and display the active viewport tier without JavaScript.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">HTML / Bootstrap</span> demos/bootstrap-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>&lt;span class=&quot;badge text-bg-warning bp-badge d-inline-flex d-sm-none&quot;&gt;BP: xs (&amp;lt;576px)&lt;/span&gt;
+&lt;span class=&quot;badge text-bg-warning bp-badge d-none d-sm-inline-flex d-md-none&quot;&gt;BP: sm (&amp;ge;576px)&lt;/span&gt;
+&lt;span class=&quot;badge text-bg-info bp-badge d-none d-md-inline-flex d-lg-none&quot;&gt;BP: md (&amp;ge;768px)&lt;/span&gt;
+&lt;span class=&quot;badge text-bg-success bp-badge d-none d-lg-inline-flex d-xl-none&quot;&gt;BP: lg (&amp;ge;992px)&lt;/span&gt;
+&lt;span class=&quot;badge text-bg-primary bp-badge d-none d-xl-inline-flex d-xxl-none&quot;&gt;BP: xl (&amp;ge;1200px)&lt;/span&gt;
+&lt;span class=&quot;badge text-bg-dark bp-badge d-none d-xxl-inline-flex&quot;&gt;BP: xxl (&amp;ge;1400px)&lt;/span&gt;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Renders six badges where each is visible exclusively inside its own breakpoint range by pairing d-none, d-{bp}-inline-flex, and d-{next}-none. Every badge contains explicit &#x27;BP:&#x27; text so it never triggers Bootstrap&#x27;s .badge:empty { display: none } rule.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates mastery of Bootstrap&#x27;s responsive display utility syntax and mobile-first cascading thresholds without adding a single window resize listener.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 4B — Brand Token Customisation &amp; 12-Column Responsive Card Grid</h3>
+            <p>Overriding Bootstrap 5.3 CSS variables for our emerald identity and laying out equal-height event cards.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">CSS &amp; HTML</span> demos/bootstrap-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>:root {
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-body-font-family: &quot;DM Sans&quot;, system-ui, sans-serif;
+}
+
+&lt;!-- Responsive equal-height grid --&gt;
+&lt;div class=&quot;row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4&quot;&gt;
+  &lt;div class=&quot;col&quot;&gt;
+    &lt;div class=&quot;card h-100 shadow-sm&quot;&gt;
+      &lt;div class=&quot;card-body d-flex flex-column&quot;&gt;
+        &lt;p class=&quot;card-text text-body-secondary flex-grow-1&quot;&gt;...&lt;/p&gt;
+        &lt;button class=&quot;btn btn-sm btn-primary&quot; data-bs-toggle=&quot;modal&quot;
+                data-bs-target=&quot;#regModal&quot; data-event=&quot;Semantic HTML &amp;amp; ARIA&quot;&gt;
+          Book Seat
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Retints Bootstrap&#x27;s primary color and font stack via CSS custom properties, arranges event cards into 1/2/3 columns with g-4 gutters and equal heights (h-100 + flex-grow-1), and wires each Book Seat button directly to the registration Modal via data-bs-toggle.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates non-destructive framework customisation, responsive grid composition, and declarative component integration.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 4C — Modal Event Passing, Bootstrap Validation &amp; Toast Feedback</h3>
+            <p>Connecting Bootstrap&#x27;s Modal, Constraint Validation (.was-validated), and Toast JS APIs cleanly.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/bootstrap-demo.html</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>regModalEl.addEventListener(&#x27;show.bs.modal&#x27;, function (ev) {
+  var trigger = ev.relatedTarget;
+  var evName = trigger ? trigger.getAttribute(&#x27;data-event&#x27;) : &#x27;Winter Tech Week&#x27;;
+  document.getElementById(&#x27;regEvent&#x27;).value = evName || &#x27;Winter Tech Week&#x27;;
+});
+
+regForm.addEventListener(&#x27;submit&#x27;, function (ev) {
+  ev.preventDefault();
+  if (!regForm.checkValidity()) {
+    regForm.classList.add(&#x27;was-validated&#x27;);
+    return;
+  }
+  bootstrap.Modal.getInstance(regModalEl).hide();
+  new bootstrap.Toast(document.getElementById(&#x27;regToast&#x27;)).show();
+});</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Listens for Bootstrap&#x27;s custom show.bs.modal lifecycle event to populate the selected event from the clicked button&#x27;s data-event attribute. On submit, it calls checkValidity(), toggles .was-validated to display inline .invalid-feedback messages, or closes the modal and fires a confirmation Toast notification.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates reusing a single accessible Modal across multiple triggers and combining Bootstrap&#x27;s declarative markup with its programmatic JavaScript API.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Demo -->
+    <section class="topic-section" id="live-demo" aria-labelledby="h-demo">
+      <div class="container">
+        <div class="sec-kicker">05 &middot; Working Example</div>
+        <h2 id="h-demo">Interactive Demonstration</h2>
+        <div class="demo-card">
+          <div class="demo-head">
+            <div>
+              <h3>ISMT EventHub — Bootstrap 5.3.9 Portal</h3>
+              <p>A responsive campus event portal showcasing 10+ Bootstrap 5.3.9 components and native dark mode — bundled 100% locally.</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary" data-preview-toggle="preview-bootstrap" aria-expanded="false" aria-controls="preview-bootstrap"><span>Preview Inline</span></button>
+              <a class="btn btn-primary" href="demos/bootstrap-demo.html">Open Full Demo &#8599;</a>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-box">
+              <h4>How It Works</h4>
+              <p>Loads the official local Bootstrap 5.3.9 CSS and JS bundle from ../assets/vendor/bootstrap/ with zero external CDN requests. It integrates a collapsible sticky Navbar, live Breakpoint badge, Offcanvas agenda drawer, 3-slide Carousel, responsive 12-column Card grid, searchable table-responsive schedule with .input-group, Accordion FAQ, validated Registration Modal, Toast notification, and native data-bs-theme syncing with the main portfolio&#x27;s theme key.</p>
+            </div>
+            <div class="demo-box">
+              <h4>What It Demonstrates</h4>
+              <p>Shows how Bootstrap 5.3 eliminates repetitive cross-browser UI work while remaining customisable, accessible, offline-reliable, and contrast-safe in both Light and Dark modes (using theme-aware table-secondary and text-body-secondary utilities).</p>
+            </div>
+            <div class="try-list">
+              <h4>Suggested Walkthrough (Try This)</h4>
+              <ol>
+              <li>Switch the inline preview between Desktop and Mobile (or resize the window) and watch the &#x27;BP:&#x27; badge in the navbar change from xl to xs and the navbar collapse.</li>
+              <li>Click &#x27;Quick Agenda&#x27; to slide out the Offcanvas drawer, and step through the 3-slide hero Carousel.</li>
+              <li>Click &#x27;Book Seat&#x27; on any event card to open the Modal pre-filled with that event, submit it empty to see .was-validated feedback, then submit valid details to trigger the Toast.</li>
+              <li>Type &#x27;Lab 2&#x27; or &#x27;Backend&#x27; into the schedule&#x27;s .input-group filter to narrow the responsive table rows live.</li>
+              <li>Toggle &#x27;Dark&#x27; in the navbar to activate Bootstrap&#x27;s native data-bs-theme=&quot;dark&quot; and verify crisp readability across cards, tables, and the accordion.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="preview-drawer" id="preview-bootstrap" hidden>
+            <div class="preview-toolbar">
+              <span>Interactive inline preview &middot; <code>demos/bootstrap-demo.html</code></span>
+              <div class="preview-sizes" role="group" aria-label="Preview viewport width">
+                <button type="button" class="size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <iframe class="preview-frame" data-src="demos/bootstrap-demo.html" title="ISMT EventHub — Bootstrap 5.3.9 Portal live preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Best Practices -->
+    <section class="topic-section section-alt" id="best-practices" aria-labelledby="h-bp">
+      <div class="container">
+        <div class="sec-kicker">06 &middot; Engineering Standards</div>
+        <h2 id="h-bp">Best Practices &amp; Key Takeaways</h2>
+        <div class="bp-grid">
+          <div class="bp-card"><h3>Never Edit Vendor Minified Files Directly</h3><p>Keep bootstrap.min.css pristine and place overrides in a separate stylesheet or :root CSS variables so future upgrades stay effortless.</p></div>
+          <div class="bp-card"><h3>Prefer Semantic Color Utilities in v5.3</h3><p>Use bg-body, text-body-secondary, and table-secondary instead of hardcoded bg-white or table-light so dark mode keeps accessible contrast.</p></div>
+          <div class="bp-card"><h3>Bundle Locally for Assessed ZIPs</h3><p>When submitting static coursework archives, include local Bootstrap files rather than relying solely on external CDNs that may fail offline.</p></div>
+          <div class="bp-card"><h3>Evaluate Bundle Size for Production</h3><p>Import only required Sass modules or purge unused utilities in production pipelines when performance budgets are tight.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section class="topic-section" id="references" aria-labelledby="h-ref">
+      <div class="container">
+        <div class="sec-kicker">07 &middot; Sources</div>
+        <h2 id="h-ref">References</h2>
+        <ol class="ref-list">
+          <li>Bootstrap Team (2026) Bootstrap v5.3 Documentation — Grid system, Color modes &amp; Components. Available at: https://getbootstrap.com/docs/5.3/ (Accessed: December 2026).</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Topic pagination">
+      <a class="pager-link" href="css.html">
+        <span class="pager-dir">&larr; Previous Topic</span>
+        <span class="pager-title">03. CSS3</span>
+      </a>
+      <a class="pager-link is-next" href="javascript.html">
+        <span class="pager-dir">Next Topic &rarr;</span>
+        <span class="pager-title">05. JavaScript</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">Bootstrap 5.3 Portfolio Section</h3>
+      <p class="footer-desc">Accelerating responsive, component-driven interfaces with Bootstrap 5.3.9.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

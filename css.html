@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Controlling typography, color tokens, responsive spacing, Flexbox, CSS Grid, specificity, and accessible motion through clean external stylesheets.">
+  <title>CSS3 — Anish Kumal | CET138</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html" aria-current="page">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Topic 03: CSS3</span>
+          </nav>
+          <a class="btn btn-ghost" href="index.html">&larr; Back to Home</a>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Section 03 of 05 &middot; 20 Marks</span>
+            <h1>CSS3 — Layout, Cascade &amp; Modern Styling</h1>
+            <p class="hero-lead">Controlling typography, color tokens, responsive spacing, Flexbox, CSS Grid, specificity, and accessible motion through clean external stylesheets.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="demos/css-demo.html">Launch Live Demo &#8599;</a>
+              <a class="btn btn-secondary" href="#code-evidence">Jump to Code Evidence</a>
+            </div>
+          </div>
+
+          <aside class="outcome-box" aria-label="Key topics covered">
+            <h2>What This Page Demonstrates</h2>
+            <ul class="outcome-list">
+            <li>Explain how the cascade resolves conflicts via origin, specificity, and source order.</li>
+            <li>Contrast box-sizing: content-box against border-box in responsive layouts.</li>
+            <li>Choose appropriately between 1D Flexbox and 2D CSS Grid layouts.</li>
+            <li>Use CSS custom properties, fluid clamp() sizing, and prefers-reduced-motion responsibly.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="subnav-strip">
+      <div class="container">
+        <nav class="subnav-pills" aria-label="On this page">
+          <a href="#concepts">1. Core Concepts</a>
+          <a href="#diagram">2. Visual Diagram</a>
+          <a href="#comparison">3. Comparison</a>
+          <a href="#code-evidence">4. Code Evidence</a>
+          <a href="#live-demo">5. Live Example</a>
+          <a href="#best-practices">6. Best Practices</a>
+          <a href="#references">7. References</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section class="topic-section" id="concepts" aria-labelledby="h-concepts">
+      <div class="container">
+        <div class="sec-kicker">01 &middot; Understanding the Concept</div>
+        <h2 id="h-concepts">Core Theory &amp; Practical Role</h2>
+        <div class="prose-grid">
+          <div>
+          <p>CSS (Cascading Style Sheets) governs the visual presentation of HTML documents — typography, color palettes, spacing, multi-column layout, responsive adaptation across viewports, and subtle UI motion. Separating CSS into external stylesheets keeps HTML focused on semantic meaning, allows browsers to cache presentation rules across every page of a website, and makes site-wide redesigns predictable and maintainable.</p>
+          <p>The word &#x27;cascading&#x27; describes the deterministic algorithm browsers execute whenever multiple rules target the same element. Conflicts are resolved first by origin and importance (such as author styles versus browser defaults), next by selector specificity expressed as a three-part weight (IDs, classes/attributes/pseudo-classes, elements), and finally by source order where the later declaration wins. Keeping specificity low with flat class names avoids fragile stylesheets and eliminates the need for !important overrides.</p>
+          <p>Modern CSS3 transforms how responsive interfaces are engineered. CSS custom properties (--accent, --surface) enable instant live theming without duplicating stylesheets. Flexbox streamlines one-dimensional alignment in toolbars and navigation headers, while CSS Grid governs two-dimensional page shells and fluid card grids with repeat(auto-fit, minmax()). Combined with fluid clamp() functions and @media queries (including prefers-reduced-motion), developers build interfaces that stay legible and comfortable on every screen.</p>
+          </div>
+          <aside class="key-terms" aria-label="Key terminology">
+            <h3>Key Terminology</h3>
+            <dl>
+            <dt>Box Model</dt><dd>Every rendered HTML element forms a rectangular box composed of content, padding, border, and margin.</dd>
+            <dt>box-sizing: border-box</dt><dd>Includes padding and border inside an element&#x27;s declared width and height, making layout sizing predictable.</dd>
+            <dt>Specificity</dt><dd>A tuple (a, b, c) counting ID selectors, class/attribute/pseudo-class selectors, and element selectors to resolve rule conflicts.</dd>
+            <dt>Custom Properties</dt><dd>Cascading CSS variables defined with --name: value and read via var(--name), ideal for design tokens and light/dark themes.</dd>
+            <dt>Fluid Typography</dt><dd>Using clamp(min, preferred, max) so font sizes grow smoothly with viewport width while respecting readable bounds.</dd>
+            </dl>
+          </aside>
+        </div>
+        <div class="concept-cards">
+          <div class="concept-card"><h3>External vs Internal vs Inline</h3><p>External .css files are preferred because they promote reuse, browser caching, and clean separation of concerns. Inline style=&quot;&quot; attributes carry high specificity and should be reserved for rare dynamic values.</p></div>
+          <div class="concept-card"><h3>1D Flexbox vs 2D Grid</h3><p>Use Flexbox when laying out items along a single axis (headers, pill lists, card footers). Use CSS Grid when aligning content across both rows and columns simultaneously.</p></div>
+          <div class="concept-card"><h3>Accessible Motion &amp; Contrast</h3><p>Keep text contrast at or above WCAG AA (4.5:1 for normal text), animate GPU-friendly properties (transform, opacity), and disable motion inside @media (prefers-reduced-motion: reduce).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Visual Diagram -->
+    <section class="topic-section section-alt" id="diagram" aria-labelledby="h-diagram">
+      <div class="container">
+        <div class="sec-kicker">02 &middot; Architecture &amp; Mental Model</div>
+        <h2 id="h-diagram">Visual Overview</h2>
+        <figure class="diagram-figure" id="diagram-shot">
+          <svg viewBox="0 0 880 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-css-t">
+  <title id="dg-css-t">CSS Box Model layers and Cascade Specificity resolution</title>
+  <rect width="880" height="315" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--svg-text)">The CSS Box Model &amp; Cascade Resolution</text>
+  <text x="440" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">Two foundational mechanisms governing spacing and which style rule wins</text>
+
+  <!-- Left: Concentric Box Model -->
+  <rect x="40" y="76" width="390" height="214" rx="12" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="58" y="97" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--svg-warm-stroke)">MARGIN (outer spacing, transparent)</text>
+
+  <rect x="70" y="109" width="330" height="156" rx="10" fill="var(--svg-accent)"/>
+  <text x="88" y="129" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--svg-inv)">BORDER (visible edge)</text>
+
+  <rect x="102" y="140" width="266" height="100" rx="8" fill="var(--svg-panel-2)"/>
+  <text x="118" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--svg-text)">PADDING (inner cushion)</text>
+
+  <rect x="138" y="172" width="194" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="235" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-text)">CONTENT</text>
+  <text x="235" y="212" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="var(--svg-muted)">text / images (width &times; height)</text>
+
+  <!-- Right: Cascade Funnel -->
+  <rect x="466" y="76" width="374" height="214" rx="12" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="488" y="100" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--svg-text)">How the Browser Picks a Rule</text>
+
+  <rect x="488" y="114" width="330" height="36" rx="8" fill="var(--svg-bg)" stroke="var(--svg-accent)"/>
+  <text x="504" y="137" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--svg-text)">1. Origin &amp; !important</text>
+  <text x="802" y="137" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-accent)">Highest priority</text>
+
+  <rect x="488" y="160" width="330" height="36" rx="8" fill="var(--svg-bg)" stroke="var(--svg-accent)"/>
+  <text x="504" y="183" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--svg-text)">2. Specificity (ID, Class, Tag)</text>
+  <text x="802" y="183" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-accent)">(1,0,0) &gt; (0,1,0)</text>
+
+  <rect x="488" y="206" width="330" height="36" rx="8" fill="var(--svg-bg)" stroke="var(--svg-accent)"/>
+  <text x="504" y="229" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--svg-text)">3. Source Order</text>
+  <text x="802" y="229" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-accent)">Later rule wins</text>
+
+  <text x="653" y="272" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">Tip: Use box-sizing: border-box &amp; keep specificity low.</text>
+</svg>
+          <figcaption>Figure 3.1 — Concentric CSS Box Model layers alongside the browser&#x27;s three-step cascade resolution order.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="topic-section" id="comparison" aria-labelledby="h-comparison">
+      <div class="container">
+        <div class="sec-kicker">03 &middot; Structured Breakdown</div>
+        <h2 id="h-comparison">Flexbox vs CSS Grid &amp; Key Layout Comparisons</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Criterion</th><th scope="col">Flexbox (display: flex)</th><th scope="col">CSS Grid (display: grid)</th></tr></thead>
+            <tbody>
+            <tr><td>Dimensionality</td><td>One-dimensional (row OR column at a time)</td><td>Two-dimensional (rows AND columns together)</td></tr>
+            <tr><td>Layout Driver</td><td>Content-first (items negotiate space)</td><td>Container-first (explicit track template)</td></tr>
+            <tr><td>Best-Fit UI Patterns</td><td>Navbars, button rows, centering, card footers</td><td>Page shells, dashboards, responsive card grids</td></tr>
+            <tr><td>Wrapping Behaviour</td><td>Each wrapped row sizes independently</td><td>Items snap cleanly into shared column tracks</td></tr>
+            <tr><td>Intrinsic Fluidity</td><td>flex: 1 1 240px with flex-wrap</td><td>repeat(auto-fit, minmax(230px, 1fr))</td></tr>
+            <tr><td>Working Together</td><td>Used inside Grid cells (e.g., .trail-card)</td><td>Defines the outer multi-card track (.trail-grid)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Evidence -->
+    <section class="topic-section section-alt" id="code-evidence" aria-labelledby="h-code">
+      <div class="container">
+        <div class="sec-kicker">04 &middot; Verified Code Evidence</div>
+        <h2 id="h-code">Annotated Code from the Working Demo</h2>
+        <p style="max-width:68ch;margin-bottom:22px;">Each snippet below is drawn directly from this portfolio&rsquo;s accompanying source files and matches the corresponding evidence block in <code>03_CSS_AnishKumal_250970552.docx</code>.</p>
+        <div class="evidence-stack">
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 3A — Pure CSS Theme Switching via Custom Properties &amp; :checked ~</h3>
+            <p>From Himalaya Trails Studio: switching three complete color palettes using only hidden radio inputs and CSS variables.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">CSS3</span> demos/css-demo.css</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>.theme-stage {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --ink: #10211c;
+  --accent: #0f766e;
+  --accent-inv: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#pal-slate:checked ~ .theme-stage {
+  --bg: #0e161b;
+  --surface: #152129;
+  --ink: #ecf3f7;
+  --accent: #38bdf8;
+  --accent-inv: #071923;
+}</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Declares semantic color tokens on .theme-stage and consumes them throughout child components. When the user selects the Night Slate &lt;label&gt;, the general sibling combinator (~) matches #pal-slate:checked and swaps only the token values, re-theming the entire page smoothly.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates the power of CSS custom property inheritance, pseudo-class state selectors (:checked), and token-driven design systems — achieving interactive theming with zero JS.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 3B — Intrinsic Responsive CSS Grid + Flexbox Card Alignment</h3>
+            <p>Automatically adjusts column count across screens while pinning each card&#x27;s metadata strip evenly to the bottom.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">CSS3</span> demos/css-demo.css</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>.trail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.trail-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trail-body { display: flex; flex-direction: column; flex: 1; }
+.trail-body p { flex: 1; }</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Instructs the browser to fit as many 230px-minimum columns as the viewport allows and split leftover space equally (1fr). Inside each card, Flexbox stacks elements vertically and flex: 1 on the description pushes the bottom metadata bar flush across every card in a row.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates combining CSS Grid (outer 2D layout) and Flexbox (inner 1D alignment) to build resilient, media-query-light responsive interfaces.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 3C — Reduced-Motion Accessibility &amp; Fluid clamp() Heading</h3>
+            <p>Smooth keyframe animation paired with automatic opt-out for users sensitive to motion.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">CSS3</span> demos/css-demo.css</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>.fluid-heading {
+  font-size: clamp(1.25rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Scales heading size continuously between 1.25rem and 2.35rem based on 3.2% of viewport width, animates vertical motion using GPU-composited transform, and halts all animations and transitions when the user&#x27;s operating system requests reduced motion.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates modern responsive math functions, performant composited animations, and inclusive media-feature queries.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Demo -->
+    <section class="topic-section" id="live-demo" aria-labelledby="h-demo">
+      <div class="container">
+        <div class="sec-kicker">05 &middot; Working Example</div>
+        <h2 id="h-demo">Interactive Demonstration</h2>
+        <div class="demo-card">
+          <div class="demo-head">
+            <div>
+              <h3>Himalaya Trails Studio — Pure CSS3 Showcase</h3>
+              <p>An interactive visual playground featuring 3 live themes, pure CSS tabs, box model comparison, and Grid — strictly 0 JavaScript.</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary" data-preview-toggle="preview-css" aria-expanded="false" aria-controls="preview-css"><span>Preview Inline</span></button>
+              <a class="btn btn-primary" href="demos/css-demo.html">Open Full Demo &#8599;</a>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-box">
+              <h4>How It Works</h4>
+              <p>Like Demo 02, this page loads zero JavaScript. Hidden radio inputs paired with visible &lt;label for=&quot;...&quot;&gt; pills drive both the 3-palette theme switcher (Alpine Emerald, Night Slate, Warm Amber) and the 3-panel layout tab guide via the :checked ~ sibling combinator. Five focused sections isolate the Box Model, CSS Grid, interactive tabs, selector specificity, and fluid typography with keyframe animations.</p>
+            </div>
+            <div class="demo-box">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates that CSS3 is far more than static colors: it manages responsive architecture, design-token theming, predictable box sizing, interactive state transitions, and accessible motion preferences cleanly inside one external stylesheet.</p>
+            </div>
+            <div class="try-list">
+              <h4>Suggested Walkthrough (Try This)</h4>
+              <ol>
+              <li>Click &#x27;Night Slate&#x27; and &#x27;Warm Amber&#x27; in the top-right switcher to re-theme every surface, border, and accent instantaneously without JavaScript.</li>
+              <li>Compare the content-box and border-box sample blocks in Section 01 to see how padding and borders affect total width.</li>
+              <li>Hover over the Nepal Trail cards in Section 02 and switch the inline preview between Desktop and Mobile to watch auto-fit Grid reflow.</li>
+              <li>Click the Flexbox / CSS Grid / Fluid clamp() tabs in Section 03 to toggle panels using :checked ~.</li>
+              <li>Inspect Section 04&#x27;s specificity ladder to verify why #spec-winner (1,0,0) overrides .spec-class (0,1,0) and p (0,0,1).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="preview-drawer" id="preview-css" hidden>
+            <div class="preview-toolbar">
+              <span>Interactive inline preview &middot; <code>demos/css-demo.html</code></span>
+              <div class="preview-sizes" role="group" aria-label="Preview viewport width">
+                <button type="button" class="size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <iframe class="preview-frame" data-src="demos/css-demo.html" title="Himalaya Trails Studio — Pure CSS3 Showcase live preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Best Practices -->
+    <section class="topic-section section-alt" id="best-practices" aria-labelledby="h-bp">
+      <div class="container">
+        <div class="sec-kicker">06 &middot; Engineering Standards</div>
+        <h2 id="h-bp">Best Practices &amp; Key Takeaways</h2>
+        <div class="bp-grid">
+          <div class="bp-card"><h3>Adopt Mobile-First Media Queries</h3><p>Write lean single-column styles as the default and progressively enhance layouts upward with min-width breakpoints.</p></div>
+          <div class="bp-card"><h3>Keep Specificity Flat &amp; Predictable</h3><p>Prefer single descriptive classes and semantic custom properties over deeply nested descendant selectors or !important.</p></div>
+          <div class="bp-card"><h3>Use Relative Units (rem, %, fr)</h3><p>Respect the user&#x27;s browser default font-size preference by sizing type and spacing in rem/em rather than locking everything to px.</p></div>
+          <div class="bp-card"><h3>Verify Contrast in Every Theme</h3><p>Whenever adding a dark mode or alternate palette, test foreground/background pairs for text, badges, borders, and focus rings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section class="topic-section" id="references" aria-labelledby="h-ref">
+      <div class="container">
+        <div class="sec-kicker">07 &middot; Sources</div>
+        <h2 id="h-ref">References</h2>
+        <ol class="ref-list">
+          <li>W3C (2025) CSS Cascading and Inheritance &amp; CSS Grid Layout Module. Available at: https://www.w3.org/Style/CSS/ (Accessed: December 2026).</li>
+          <li>MDN Web Docs (2026) CSS: Cascading Style Sheets — Box Model, Specificity &amp; Custom Properties. Available at: https://developer.mozilla.org/en-US/docs/Web/CSS (Accessed: December 2026).</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Topic pagination">
+      <a class="pager-link" href="html.html">
+        <span class="pager-dir">&larr; Previous Topic</span>
+        <span class="pager-title">02. HTML5</span>
+      </a>
+      <a class="pager-link is-next" href="bootstrap.html">
+        <span class="pager-dir">Next Topic &rarr;</span>
+        <span class="pager-title">04. Bootstrap Framework</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">CSS3 Portfolio Section</h3>
+      <p class="footer-desc">Crafting responsive layouts, design tokens, and visual polish with CSS3.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitwan Tech Library — Pure HTML5 Demo | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root { --bg: #f6f8f6; --surface: #fff; --soft: #eef3f0; --ink: #10201b; --muted: #4b6159; --border: #cfdcd5; --accent: #0f766e; --warm: #b45309; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; overflow-x: clip; }
+    h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.2; margin-top: 0; }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: fixed; top: -100px; left: 12px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; z-index: 999; }
+    .skip-link:focus { top: 12px; }
+    .demo-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .demo-bar a { color: var(--ink); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--soft); }
+    .demo-bar a:hover { border-color: var(--accent); color: var(--accent); }
+    .bar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15,118,110,0.12); color: var(--accent); padding: 4px 10px; border-radius: 999px; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 24px) 48px; }
+    header.lib-header { background: #0f3d38; color: #f0fdfa; border-radius: 16px; padding: clamp(20px, 4vw, 34px); margin-bottom: 24px; }
+    header.lib-header h1 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 6px; }
+    header.lib-header p { color: #ccfbf1; max-width: 62ch; margin: 0 0 14px; }
+    nav.lib-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    nav.lib-nav a { color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+    nav.lib-nav a:hover { background: rgba(255,255,255,0.24); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.75fr); gap: 22px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .tag-note { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+    mark { background: #fef08a; padding: 0 4px; border-radius: 3px; }
+    abbr { text-decoration: underline dotted var(--accent); cursor: help; }
+    figure { margin: 14px 0 0; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; text-align: center; }
+    .tbl-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.88rem; }
+    caption { text-align: left; padding: 9px 12px; font-weight: 700; font-size: 0.84rem; color: var(--muted); background: var(--soft); border-bottom: 1px solid var(--border); }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    thead th { background: var(--accent); color: #fff; }
+    tfoot td { background: var(--soft); font-weight: 600; font-size: 0.82rem; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; background: var(--soft); }
+    summary { font-weight: 700; cursor: pointer; font-size: 0.93rem; }
+    details p { margin: 8px 0 0; font-size: 0.89rem; color: var(--muted); }
+    fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
+    legend { font-weight: 700; font-size: 0.88rem; padding: 0 6px; color: var(--accent); }
+    .f-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    label { font-size: 0.82rem; font-weight: 600; }
+    .req { color: #b91c1c; }
+    input, select, textarea { font: inherit; font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .hint { font-size: 0.76rem; color: var(--muted); }
+    .btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+    .btn-reset { background: var(--soft); color: var(--ink); border-color: var(--border); margin-left: 8px; }
+    .meter-row { margin-bottom: 12px; font-size: 0.85rem; }
+    meter, progress { width: 100%; height: 14px; margin-top: 4px; }
+    dl { margin: 0; }
+    dt { font-weight: 700; font-size: 0.88rem; margin-top: 10px; }
+    dt:first-child { margin-top: 0; }
+    dd { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    blockquote { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--warm); background: #fffbeb; font-style: italic; font-size: 0.88rem; border-radius: 0 8px 8px 0; }
+    footer.lib-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    @media (max-width: 820px) { .layout, .f-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main library content</a>
+
+  <div class="demo-bar" role="region" aria-label="Demo navigation">
+    <div class="bar-left">
+      <a href="../html.html">&larr; Back to HTML</a>
+      <a href="../index.html">Home</a>
+    </div>
+    <span class="badge">Demo 02 · Pure HTML5 · 0 JavaScript</span>
+  </div>
+
+  <div class="wrap">
+    <header class="lib-header">
+      <h1>Chitwan Tech Library</h1>
+      <p>A student reading-room portal crafted with <strong>semantic HTML5 only</strong> and zero JavaScript. Every disclosure panel, table caption, landmark region, and form validation constraint uses native browser features.</p>
+      <nav class="lib-nav" aria-label="Library sections">
+        <ul>
+          <li><a href="#featured">Featured Pick</a></li>
+          <li><a href="#catalogue">Catalogue</a></li>
+          <li><a href="#faq">Borrowing FAQ</a></li>
+          <li><a href="#reserve">Reserve a Book</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <main id="main-content">
+        <article class="card" id="featured">
+          <span class="tag-note">&lt;article&gt; &amp; &lt;figure&gt;</span>
+          <h2>Monthly Spotlight: Accessible Web Engineering</h2>
+          <p>Published <time datetime="2026-12-01">1 December 2026</time> &middot; Curated for <abbr title="Bachelor of Science in Information Technology">BSc.IT</abbr> first-year developers. Choosing meaningful <mark>semantic elements</mark> instead of generic wrappers gives screen readers and search engines immediate structure before a single line of CSS loads.</p>
+          <blockquote>
+            &ldquo;Write markup for what the content means, not merely for how it looks on one screen.&rdquo;
+          </blockquote>
+          <figure>
+            <svg viewBox="0 0 600 175" role="img" aria-labelledby="svgTitle">
+              <title id="svgTitle">Semantic HTML5 page landmark diagram</title>
+              <rect x="4" y="4" width="592" height="167" rx="10" fill="#ffffff" stroke="#b9ccc2" stroke-width="1.5"/>
+              <rect x="18" y="16" width="564" height="30" rx="6" fill="#0f766e"/>
+              <text x="300" y="36" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">&lt;header&gt; + &lt;nav&gt;</text>
+              <rect x="18" y="54" width="380" height="74" rx="6" fill="#e6f4f1" stroke="#0f766e"/>
+              <text x="208" y="75" text-anchor="middle" fill="#0f3d38" font-family="sans-serif" font-size="12.5" font-weight="700">&lt;main&gt;</text>
+              <rect x="32" y="84" width="168" height="34" rx="5" fill="#ffffff" stroke="#0f766e" stroke-dasharray="4 3"/>
+              <text x="116" y="105" text-anchor="middle" fill="#10201b" font-family="sans-serif" font-size="11.5">&lt;article&gt;</text>
+              <rect x="214" y="84" width="168" height="34" rx="5" fill="#ffffff" stroke="#0f766e" stroke-dasharray="4 3"/>
+              <text x="298" y="105" text-anchor="middle" fill="#10201b" font-family="sans-serif" font-size="11.5">&lt;section&gt;</text>
+              <rect x="410" y="54" width="172" height="74" rx="6" fill="#fef3c7" stroke="#b45309"/>
+              <text x="496" y="96" text-anchor="middle" fill="#78350f" font-family="sans-serif" font-size="12.5" font-weight="700">&lt;aside&gt;</text>
+              <rect x="18" y="136" width="564" height="24" rx="5" fill="#10201b"/>
+              <text x="300" y="152" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="11.5" font-weight="600">&lt;footer&gt;</text>
+            </svg>
+            <figcaption>Figure 1: Native HTML5 landmark outline used on this very page.</figcaption>
+          </figure>
+        </article>
+
+        <section class="card" id="catalogue" aria-labelledby="catHeading">
+          <span class="tag-note">Accessible &lt;table&gt;</span>
+          <h2 id="catHeading">Core Reading Catalogue</h2>
+          <div class="tbl-scroll">
+            <table>
+              <caption>Available web development textbooks (December 2026)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Call No.</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Topic</th>
+                  <th scope="col">Copies</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">WD-101</th>
+                  <td>HTML &amp; Accessibility Foundations</td>
+                  <td>HTML5</td>
+                  <td>4 / 5</td>
+                  <td>Available</td>
+                </tr>
+                <tr>
+                  <th scope="row">WD-204</th>
+                  <td>Modern CSS Layout Patterns</td>
+                  <td>CSS3</td>
+                  <td>2 / 4</td>
+                  <td>Available</td>
+                </tr>
+                <tr>
+                  <th scope="row">WD-310</th>
+                  <td>Eloquent JavaScript Patterns</td>
+                  <td>ES6+</td>
+                  <td>0 / 3</td>
+                  <td>Reserved</td>
+                </tr>
+                <tr>
+                  <th scope="row">WD-415</th>
+                  <td>REST APIs &amp; Relational Data</td>
+                  <td>Full Stack</td>
+                  <td>3 / 3</td>
+                  <td>Available</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">Total tracked copies</td>
+                  <td colspan="2">9 of 15 on shelf</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="faq" aria-labelledby="faqHeading">
+          <span class="tag-note">Native &lt;details&gt; &amp; &lt;summary&gt;</span>
+          <h2 id="faqHeading">Borrowing FAQ (No JavaScript Required)</h2>
+          <details open>
+            <summary>How long may students keep a reference textbook?</summary>
+            <p>Standard loans last 14 calendar days and may be renewed once if no other student holds an active reservation.</p>
+          </details>
+          <details>
+            <summary>Why does this accordion work without JavaScript?</summary>
+            <p>The HTML5 <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements provide native open/close state, keyboard support (Enter and Space), and accessible screen-reader announcements built directly into every modern browser.</p>
+          </details>
+          <details>
+            <summary>What happens when I submit the reservation form below?</summary>
+            <p>The browser runs native constraint validation (<code>required</code>, <code>type="email"</code>, <code>pattern</code>, <code>min</code>) before navigating to the form fragment <code>#reserve</code> because no backend server is attached in this offline pure-HTML demo.</p>
+          </details>
+        </section>
+
+        <section class="card" id="reserve" aria-labelledby="resHeading">
+          <span class="tag-note">Constraint-Validated &lt;form&gt;</span>
+          <h2 id="resHeading">Reserve a Textbook</h2>
+          <form action="#reserve" method="get">
+            <fieldset>
+              <legend>Student Details</legend>
+              <div class="f-grid">
+                <div class="field">
+                  <label for="stName">Full Name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                  <input id="stName" name="studentName" type="text" required minlength="2" placeholder="Anish Kumal" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="stId">Student ID (9 digits) <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                  <input id="stId" name="studentId" type="text" required pattern="[0-9]{9}" aria-describedby="idHint" placeholder="250970552">
+                  <span class="hint" id="idHint">Enter exactly 9 numeric digits (e.g., 250970552).</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="stEmail">College Email <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                <input id="stEmail" name="email" type="email" required placeholder="name@example.com" autocomplete="email">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Book Selection</legend>
+              <div class="f-grid">
+                <div class="field">
+                  <label for="bookPick">Choose Title <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                  <select id="bookPick" name="book" required>
+                    <option value="">-- Select a textbook --</option>
+                    <optgroup label="Frontend">
+                      <option value="WD-101">WD-101 · HTML &amp; Accessibility</option>
+                      <option value="WD-204">WD-204 · Modern CSS Layout</option>
+                      <option value="WD-310">WD-310 · Eloquent JavaScript</option>
+                    </optgroup>
+                    <optgroup label="Backend &amp; Full Stack">
+                      <option value="WD-415">WD-415 · REST APIs &amp; Relational Data</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pickupDate">Pickup Date <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                  <input id="pickupDate" name="pickupDate" type="date" required min="2026-12-16">
+                </div>
+              </div>
+              <div class="field">
+                <label for="topicPref">Preferred Study Topic (with &lt;datalist&gt;)</label>
+                <input id="topicPref" name="topic" list="topicOptions" placeholder="Type or choose...">
+                <datalist id="topicOptions">
+                  <option value="Semantic HTML5"></option>
+                  <option value="CSS Grid &amp; Flexbox"></option>
+                  <option value="Bootstrap 5"></option>
+                  <option value="JavaScript ES6+"></option>
+                </datalist>
+              </div>
+            </fieldset>
+
+            <button class="btn" type="submit">Validate &amp; Reserve</button>
+            <button class="btn btn-reset" type="reset">Clear Form</button>
+          </form>
+        </section>
+      </main>
+
+      <aside aria-label="Library status and glossary">
+        <section class="card">
+          <span class="tag-note">&lt;meter&gt; &amp; &lt;progress&gt;</span>
+          <h3>Reading Room Status</h3>
+          <div class="meter-row">
+            <label for="seatMeter">Quiet-zone seating (28 / 40 seats)</label>
+            <meter id="seatMeter" min="0" max="40" low="15" high="32" optimum="10" value="28">28 of 40</meter>
+          </div>
+          <div class="meter-row">
+            <label for="shelfProg">Digital cataloguing progress (78%)</label>
+            <progress id="shelfProg" max="100" value="78">78%</progress>
+          </div>
+          <p class="hint"><code>&lt;meter&gt;</code> represents a scalar measurement inside a known range; <code>&lt;progress&gt;</code> tracks task completion.</p>
+        </section>
+
+        <section class="card">
+          <span class="tag-note">&lt;dl&gt; Definition List</span>
+          <h3>HTML Glossary</h3>
+          <dl>
+            <dt>Landmark</dt>
+            <dd>A semantic region such as <code>&lt;main&gt;</code> or <code>&lt;nav&gt;</code> that assistive tools can jump to directly.</dd>
+            <dt>DOM</dt>
+            <dd>Document Object Model — the browser's live tree representation parsed from HTML source.</dd>
+            <dt>Constraint Validation</dt>
+            <dd>Built-in browser checks triggered by attributes like <code>required</code>, <code>pattern</code>, and <code>min</code>.</dd>
+          </dl>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="lib-footer">
+      <span>Chitwan Tech Library &middot; Built by Anish Kumal (250970552) for CET138 Demo 02.</span>
+      <a href="#main-content">Back to top &uarr;</a>
+    </footer>
+  </div>
+</body>
+</html>

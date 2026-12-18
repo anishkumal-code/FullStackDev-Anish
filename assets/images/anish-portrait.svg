@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-labelledby="portraitTitle portraitDesc">
+  <title id="portraitTitle">Anish Kumal — Developer Portrait Card</title>
+  <desc id="portraitDesc">Editorial monogram portrait placeholder for Anish Kumal, BSc.IT student at ISMT College. Replace with an actual photograph at assets/images/profile.jpg when desired.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f3d38"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="400" rx="20" fill="url(#bgGrad)"/>
+  <rect width="360" height="400" rx="20" fill="url(#gridPat)"/>
+  <circle cx="310" cy="60" r="95" fill="#2dd4bf" fill-opacity="0.10"/>
+  <circle cx="50" cy="340" r="110" fill="#fbbf24" fill-opacity="0.08"/>
+
+  <!-- Top subtle code tag -->
+  <rect x="24" y="24" width="132" height="28" rx="14" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.18"/>
+  <circle cx="40" cy="38" r="4" fill="#5eead4"/>
+  <text x="52" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#ecfdf5" letter-spacing="0.4">CET138 · 2026</text>
+
+  <!-- Centered minimal geometric avatar ring -->
+  <circle cx="180" cy="174" r="78" fill="#0b2e2a" fill-opacity="0.55" stroke="url(#ringGrad)" stroke-width="3"/>
+  <circle cx="180" cy="174" r="64" fill="#0f766e" fill-opacity="0.45"/>
+
+  <!-- Stylized minimalist head/shoulders + monogram -->
+  <text x="180" y="191" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#f0fdfa" letter-spacing="-1.5">AK</text>
+
+  <!-- Bottom caption strip -->
+  <rect x="24" y="286" width="312" height="90" rx="14" fill="#091f1c" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="42" y="317" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Anish Kumal</text>
+  <text x="42" y="339" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="#99f6e4">BSc.IT Student · Junior Full Stack Developer</text>
+  <text x="42" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">ISMT College · Bharatpur, Chitwan · ID 250970552</text>
+</svg>

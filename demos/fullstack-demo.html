@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusDesk — Full Stack 3-Tier Simulator | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="fullstack-demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-pill" href="../fullstack.html">&larr; Back to Full Stack</a>
+      <a class="nav-pill" href="../index.html">Home</a>
+      <span class="demo-badge">Demo 01 · Offline 3-Tier Simulator</span>
+    </div>
+    <button type="button" class="nav-pill" id="demoThemeBtn">Dark Mode</button>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>CampusDesk — IT Support Ticket Simulator</h1>
+        <p>Perform create, read, update, and delete (CRUD) operations on the left and inspect how a real full stack system moves data from the <strong>browser UI</strong> to an <strong>Express REST API</strong> and a <strong>relational SQL table</strong> on the right. Persistence runs locally via <code>localStorage</code> so it works 100% offline.</p>
+      </div>
+      <button type="button" class="btn" id="resetDbBtn">Reset Seed Data</button>
+    </section>
+
+    <section class="tier-strip" aria-label="Three-tier request flow">
+      <div class="tier-node" id="tierClient">
+        <div class="tier-label">Tier 1 · Presentation</div>
+        <div class="tier-title">Browser Frontend (UI)</div>
+        <div class="tier-status">Idle</div>
+      </div>
+      <div class="tier-node" id="tierApi">
+        <div class="tier-label">Tier 2 · Application</div>
+        <div class="tier-title">Express REST API</div>
+        <div class="tier-status">Waiting for request</div>
+      </div>
+      <div class="tier-node" id="tierDb">
+        <div class="tier-label">Tier 3 · Data</div>
+        <div class="tier-title">SQL Table (tickets)</div>
+        <div class="tier-status">Ready</div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- Left: Frontend UI -->
+      <section class="panel" aria-labelledby="uiHeading">
+        <div class="panel-head">
+          <h2 id="uiHeading">Client Interface (HTML/CSS/JS UI)</h2>
+          <span class="panel-tag" id="ticketCount">3 shown</span>
+        </div>
+        <div class="panel-body">
+          <form id="ticketForm" novalidate>
+            <div class="field">
+              <label for="tkTitle">Issue Summary (min 4 characters)</label>
+              <input id="tkTitle" type="text" placeholder="e.g., Printer paper jam in Block B" autocomplete="off">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="tkCategory">Category</label>
+                <select id="tkCategory">
+                  <option value="Hardware">Hardware</option>
+                  <option value="Network">Network</option>
+                  <option value="Software">Software</option>
+                  <option value="Account">Account</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tkPriority">Priority</label>
+                <select id="tkPriority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tkReporter">Reported By</label>
+              <input id="tkReporter" type="text" value="Anish K." autocomplete="off">
+            </div>
+            <div class="controls-row">
+              <label class="check-inline">
+                <input type="checkbox" id="simFail">
+                Simulate HTTP 503 server fault
+              </label>
+              <button type="submit" class="btn btn-primary">Submit Ticket (POST)</button>
+            </div>
+            <div id="formAlert" class="alert" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filter tickets by status">
+              <button type="button" class="chip is-active" data-filter="All">All</button>
+              <button type="button" class="chip" data-filter="Open">Open</button>
+              <button type="button" class="chip" data-filter="In Progress">In Progress</button>
+              <button type="button" class="chip" data-filter="Resolved">Resolved</button>
+            </div>
+          </div>
+
+          <div id="ticketList" class="ticket-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Right: API & DB Inspector -->
+      <div class="stack-right">
+        <section class="panel" aria-labelledby="inspHeading">
+          <div class="panel-head">
+            <h2 id="inspHeading">Network &amp; Backend Inspector</h2>
+            <span class="panel-tag">REST / JSON</span>
+          </div>
+          <div class="http-meta">
+            <span id="httpMethod">GET /api/tickets</span>
+            <span>&middot;</span>
+            <span id="httpStatus" class="http-ok">200 OK</span>
+            <span>&middot;</span>
+            <span id="httpTime">24 ms</span>
+          </div>
+          <div class="insp-tabs" role="tablist" aria-label="Backend trace views">
+            <button type="button" class="insp-tab is-active" role="tab" aria-selected="true" data-insp="req">HTTP Req</button>
+            <button type="button" class="insp-tab" role="tab" aria-selected="false" data-insp="res">HTTP Res</button>
+            <button type="button" class="insp-tab" role="tab" aria-selected="false" data-insp="express">Express Route</button>
+            <button type="button" class="insp-tab" role="tab" aria-selected="false" data-insp="sql">SQL Query</button>
+          </div>
+          <pre class="insp-pre"><code id="inspCode"></code></pre>
+        </section>
+
+        <section class="panel" aria-labelledby="dbHeading">
+          <div class="panel-head">
+            <h2 id="dbHeading">Database Table: <code>tickets</code></h2>
+            <span class="panel-tag" id="dbCount">3 rows</span>
+          </div>
+          <div class="panel-body" style="padding-top:6px;">
+            <div class="db-wrap">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">title</th>
+                    <th scope="col">priority</th>
+                    <th scope="col">status</th>
+                  </tr>
+                </thead>
+                <tbody id="dbTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="fullstack-demo.js" defer></script>
+</body>
+</html>

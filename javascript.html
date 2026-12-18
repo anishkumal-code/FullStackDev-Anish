@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turning static documents into dynamic applications through DOM manipulation, event delegation, functional array methods, Web Storage, Promises, async/await, and error handling.">
+  <title>JavaScript — Anish Kumal | CET138</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html" aria-current="page">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Topic 05: JavaScript</span>
+          </nav>
+          <a class="btn btn-ghost" href="index.html">&larr; Back to Home</a>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Section 05 of 05 &middot; 20 Marks</span>
+            <h1>JavaScript (ES6+) — Interactivity &amp; Async Logic</h1>
+            <p class="hero-lead">Turning static documents into dynamic applications through DOM manipulation, event delegation, functional array methods, Web Storage, Promises, async/await, and error handling.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="demos/javascript-demo.html">Launch Live Demo &#8599;</a>
+              <a class="btn btn-secondary" href="#code-evidence">Jump to Code Evidence</a>
+            </div>
+          </div>
+
+          <aside class="outcome-box" aria-label="Key topics covered">
+            <h2>What This Page Demonstrates</h2>
+            <ul class="outcome-list">
+            <li>Manipulate the DOM safely while escaping untrusted text to prevent XSS.</li>
+            <li>Apply event delegation, keyboard shortcuts, and structured form validation.</li>
+            <li>Transform state declaratively using .map(), .filter(), and .reduce().</li>
+            <li>Explain the Event Loop, Promises, async/await, and try/catch/finally error handling.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="subnav-strip">
+      <div class="container">
+        <nav class="subnav-pills" aria-label="On this page">
+          <a href="#concepts">1. Core Concepts</a>
+          <a href="#diagram">2. Visual Diagram</a>
+          <a href="#comparison">3. Comparison</a>
+          <a href="#code-evidence">4. Code Evidence</a>
+          <a href="#live-demo">5. Live Example</a>
+          <a href="#best-practices">6. Best Practices</a>
+          <a href="#references">7. References</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section class="topic-section" id="concepts" aria-labelledby="h-concepts">
+      <div class="container">
+        <div class="sec-kicker">01 &middot; Understanding the Concept</div>
+        <h2 id="h-concepts">Core Theory &amp; Practical Role</h2>
+        <div class="prose-grid">
+          <div>
+          <p>JavaScript is the native programming language of the web browser — and, through runtimes such as Node.js, a first-class backend language as well. While HTML establishes structure and CSS governs presentation, JavaScript delivers behaviour: responding to user interactions, validating and transforming data, updating the DOM dynamically without full page reloads, persisting preferences via Web Storage, and communicating asynchronously with remote APIs.</p>
+          <p>Modern JavaScript (ES6 / ECMAScript 2015 and onward) introduced cleaner syntax and safer semantics, including block-scoped let and const declarations (eliminating var hoisting pitfalls), arrow functions, template literals, destructuring, Promises, and async/await. Rather than mutating DOM nodes haphazardly, maintainable vanilla JS follows a state-driven pattern: store data in plain JavaScript arrays/objects, validate mutations, persist to localStorage, and call a single render() function that computes derived metrics using pure array methods such as .filter(), .map(), and .reduce().</p>
+          <p>Although JavaScript executes user code on a single main thread (the Call Stack), browsers stay smooth and responsive thanks to the Event Loop. Long-running operations such as timers (setTimeout / setInterval), user click listeners, and network requests are offloaded to Browser Web APIs. When finished, their callbacks enter the Microtask Queue (for resolved Promises and await continuations) or the Callback Queue (for timers and DOM events). As soon as the Call Stack empties, the Event Loop drains all microtasks first before executing the next queued task.</p>
+          </div>
+          <aside class="key-terms" aria-label="Key terminology">
+            <h3>Key Terminology</h3>
+            <dl>
+            <dt>DOM Manipulation</dt><dd>Reading, creating, updating, or removing nodes in the browser&#x27;s live Document Object Model in response to state changes.</dd>
+            <dt>Event Delegation</dt><dd>Attaching a single event listener to a stable parent container and inspecting event.target.closest() to handle dynamically added child controls.</dd>
+            <dt>Closure &amp; IIFE</dt><dd>Wrapping code in an Immediately Invoked Function Expression with &#x27;use strict&#x27; avoids polluting the global window namespace and keeps helper state private.</dd>
+            <dt>Promise</dt><dd>An object representing the eventual completion (fulfilled) or failure (rejected) of an asynchronous operation.</dd>
+            <dt>Event Loop</dt><dd>The runtime coordinator that checks whether the Call Stack is empty and pushes queued microtasks and callbacks onto it for execution.</dd>
+            <dt>XSS Escaping</dt><dd>Converting characters like &lt;, &gt;, &amp;, and quotes into HTML entities before injecting user text into HTML strings (or preferring textContent).</dd>
+            </dl>
+          </aside>
+        </div>
+        <div class="concept-cards">
+          <div class="concept-card"><h3>State-Driven Rendering</h3><p>Keep a single source of truth array (sessions) and derive the filtered list, completion count, total minutes, and percentage inside render() so the UI never drifts out of sync.</p></div>
+          <div class="concept-card"><h3>Async/Await &amp; Error Handling</h3><p>Wrap awaited Promises inside try/catch/finally so loading indicators show while pending, rejected requests render clear error messages, and buttons re-enable reliably.</p></div>
+          <div class="concept-card"><h3>Safe Persistence (localStorage)</h3><p>Serialise objects with JSON.stringify() and parse with JSON.parse() inside try/catch blocks so private-browsing restrictions or corrupted JSON never crash the app.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Visual Diagram -->
+    <section class="topic-section section-alt" id="diagram" aria-labelledby="h-diagram">
+      <div class="container">
+        <div class="sec-kicker">02 &middot; Architecture &amp; Mental Model</div>
+        <h2 id="h-diagram">Visual Overview</h2>
+        <figure class="diagram-figure" id="diagram-shot">
+          <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-js-t">
+  <title id="dg-js-t">JavaScript Event Loop and asynchronous execution model</title>
+  <rect width="880" height="320" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--svg-text)">JavaScript Runtime &amp; The Event Loop</text>
+  <text x="440" y="54" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--svg-muted)">How single-threaded JavaScript stays responsive during timers, clicks, and async/await Promises</text>
+
+  <!-- Call Stack -->
+  <rect x="40" y="80" width="220" height="176" rx="12" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="2"/>
+  <text x="150" y="106" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--svg-text)">Call Stack (LIFO)</text>
+  <rect x="62" y="122" width="176" height="32" rx="6" fill="var(--svg-accent)"/>
+  <text x="150" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--svg-inv)">render()</text>
+  <rect x="62" y="162" width="176" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--svg-accent)"/>
+  <text x="150" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--svg-text)">handleLoadTip()</text>
+  <rect x="62" y="202" width="176" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
+  <text x="150" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--svg-muted)">main() / global</text>
+
+  <!-- Web APIs -->
+  <rect x="590" y="80" width="250" height="84" rx="12" fill="var(--svg-warm)" stroke="var(--svg-warm-stroke)" stroke-width="1.8"/>
+  <text x="715" y="105" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-text)">Browser Web APIs</text>
+  <text x="715" y="126" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">DOM Events · setTimeout</text>
+  <text x="715" y="144" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="var(--svg-muted)">setInterval · fetch() · storage</text>
+
+  <!-- Microtask Queue -->
+  <rect x="590" y="178" width="250" height="52" rx="10" fill="var(--svg-panel-2)" stroke="var(--svg-accent)" stroke-width="1.5"/>
+  <text x="715" y="200" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="var(--svg-text)">Microtask Queue (Priority)</text>
+  <text x="715" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-accent)">Promise.then / await</text>
+
+  <!-- Task Queue -->
+  <rect x="590" y="240" width="250" height="50" rx="10" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="715" y="261" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="var(--svg-text)">Callback / Task Queue</text>
+  <text x="715" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-muted)">click · timer callbacks</text>
+
+  <!-- Event Loop Center Pill -->
+  <rect x="300" y="148" width="250" height="52" rx="26" fill="var(--svg-accent)"/>
+  <text x="425" y="171" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="var(--svg-inv)">Event Loop</text>
+  <text x="425" y="188" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="var(--svg-inv)">Moves work when Call Stack is empty</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arr-j" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-accent)"/>
+    </marker>
+    <marker id="arr-jw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-warm-stroke)"/>
+    </marker>
+  </defs>
+  <line x1="262" y1="118" x2="584" y2="118" stroke="var(--svg-warm-stroke)" stroke-width="2" marker-end="url(#arr-jw)"/>
+  <text x="425" y="110" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="600" fill="var(--svg-warm-stroke)">Offload async call (e.g., setTimeout / Promise)</text>
+
+  <line x1="588" y1="204" x2="554" y2="184" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#arr-j)"/>
+  <line x1="588" y1="262" x2="548" y2="196" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-j)"/>
+  <line x1="298" y1="174" x2="264" y2="174" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#arr-j)"/>
+
+  <rect x="40" y="272" width="510" height="26" rx="6" fill="var(--svg-panel)"/>
+  <text x="295" y="289" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="var(--svg-muted)">Microtasks always drain completely before the next macrotask callback runs.</text>
+</svg>
+          <figcaption>Figure 5.1 — JavaScript&#x27;s single-threaded Call Stack, Browser Web APIs, Microtask/Task queues, and the Event Loop.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="topic-section" id="comparison" aria-labelledby="h-comparison">
+      <div class="container">
+        <div class="sec-kicker">03 &middot; Structured Breakdown</div>
+        <h2 id="h-comparison">Key JavaScript Declarations &amp; Asynchronous Patterns</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Concept / Feature</th><th scope="col">Scope / Behaviour</th><th scope="col">Reassignable?</th><th scope="col">When to Use</th></tr></thead>
+            <tbody>
+            <tr><td>const</td><td>Block-scoped ({ ... })</td><td>No (binding fixed)</td><td>Default choice for DOM refs, config, and functions</td></tr>
+            <tr><td>let</td><td>Block-scoped ({ ... })</td><td>Yes</td><td>Loop counters, timers, and reassigned state variables</td></tr>
+            <tr><td>var (legacy)</td><td>Function-scoped, hoisted</td><td>Yes</td><td>Avoid in modern code; causes subtle scope leaks</td></tr>
+            <tr><td>Synchronous code</td><td>Runs line-by-line on Call Stack</td><td>N/A</td><td>Fast calculations, DOM updates, input validation</td></tr>
+            <tr><td>Promise / async-await</td><td>Non-blocking (Microtask Queue)</td><td>N/A</td><td>API fetches, delayed tasks, readable async flows</td></tr>
+            <tr><td>setInterval / Timeout</td><td>Non-blocking (Task Queue)</td><td>N/A</td><td>Countdowns, debouncing, scheduled notifications</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Evidence -->
+    <section class="topic-section section-alt" id="code-evidence" aria-labelledby="h-code">
+      <div class="container">
+        <div class="sec-kicker">04 &middot; Verified Code Evidence</div>
+        <h2 id="h-code">Annotated Code from the Working Demo</h2>
+        <p style="max-width:68ch;margin-bottom:22px;">Each snippet below is drawn directly from this portfolio&rsquo;s accompanying source files and matches the corresponding evidence block in <code>05_JavaScript_AnishKumal_250970552.docx</code>.</p>
+        <div class="evidence-stack">
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 5A — Event Delegation &amp; Immutable State Updates</h3>
+            <p>From StudySprint: one click listener handles toggle and delete for every session row without re-binding listeners on re-render.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/js-demo.js</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>els.list.addEventListener(&#x27;click&#x27;, function (ev) {
+  const target = ev.target.closest(&#x27;[data-action]&#x27;);
+  if (!target) return;
+  const id = Number(target.getAttribute(&#x27;data-id&#x27;));
+  const action = target.getAttribute(&#x27;data-action&#x27;);
+  if (action === &#x27;toggle&#x27;) {
+    sessions = sessions.map(function (s) {
+      return s.id === id ? Object.assign({}, s, { done: !s.done }) : s;
+    });
+    saveState(sessions);
+    render();
+    logEvent(&#x27;Toggled completion for #&#x27; + id);
+  } else if (action === &#x27;delete&#x27;) {
+    sessions = sessions.filter(function (s) { return s.id !== id; });
+    saveState(sessions);
+    render();
+    logEvent(&#x27;Deleted session #&#x27; + id);
+  }
+});</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Leverages event bubbling on #sessionList. Whenever any child checkbox or Remove button is clicked, closest(&#x27;[data-action]&#x27;) locates the control, reads its data-id, produces a fresh array via .map() or .filter(), saves to localStorage, triggers render(), and logs the event.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates memory-efficient event delegation, immutable array updates (avoiding in-place mutation bugs), and consistent state-save-render synchronisation.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 5B — Async/Await Promise Handling with try / catch / finally</h3>
+            <p>Simulating an offline asynchronous API request with loading feedback, rejection toggle, and guaranteed cleanup.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/js-demo.js</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>function mockFetchTip(shouldFail) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      if (shouldFail) {
+        reject(new Error(&#x27;Simulated network timeout (504).&#x27;));
+      } else {
+        const tip = MOCK_TIPS[tipIndex % MOCK_TIPS.length];
+        tipIndex += 1;
+        resolve({ status: 200, tip: tip });
+      }
+    }, 420);
+  });
+}
+
+async function handleLoadTip() {
+  els.tipBtn.disabled = true;
+  els.tipBox.classList.remove(&#x27;is-err&#x27;);
+  els.tipBox.textContent = &#x27;Awaiting Promise resolution...&#x27;;
+  try {
+    const res = await mockFetchTip(els.failTip.checked);
+    els.tipBox.textContent = res.tip;
+  } catch (err) {
+    els.tipBox.classList.add(&#x27;is-err&#x27;);
+    els.tipBox.textContent = &#x27;Caught error: &#x27; + err.message;
+  } finally {
+    els.tipBtn.disabled = false;
+  }
+}</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Creates a Promise that resolves with a study tip or rejects with an Error after a 420 ms delay. The async handler disables the button to prevent duplicate clicks, awaits the result, renders output safely using textContent, catches rejections cleanly, and always re-enables the button inside finally.</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates non-blocking asynchronous programming, Promise lifecycle states (pending, fulfilled, rejected), defensive error recovery, and XSS-safe DOM updates.</p>
+            </div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="evidence-meta">
+            <h3>Evidence 5C — Derived Metrics with .filter() &amp; .reduce() + XSS Escaping</h3>
+            <p>Computing real-time KPI statistics directly from state and escaping user input before rendering markup.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-bar">
+              <span class="code-file"><span class="code-lang">JavaScript</span> demos/js-demo.js</span>
+              <button type="button" class="copy-btn">Copy</button>
+            </div>
+            <pre><code>function esc(str) {
+  return String(str).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, function (c) {
+    return { &#x27;&amp;&#x27;: &#x27;&amp;amp;&#x27;, &#x27;&lt;&#x27;: &#x27;&amp;lt;&#x27;, &#x27;&gt;&#x27;: &#x27;&amp;gt;&#x27;, &#x27;&quot;&#x27;: &#x27;&amp;quot;&#x27;, &quot;&#x27;&quot;: &#x27;&amp;#39;&#x27; }[c];
+  });
+}
+
+const total = sessions.length;
+const done = sessions.filter(function (s) { return s.done; }).length;
+const totalMins = sessions.reduce(function (sum, s) {
+  return sum + Number(s.mins || 0);
+}, 0);
+const pct = total ? Math.round((done / total) * 100) : 0;</code></pre>
+          </div>
+          <div class="evidence-explain">
+            <div class="explain-col">
+              <h4>How It Works</h4>
+              <p>Defines a lightweight HTML-entity escaper applied to every user-entered string inside template rows, then calculates total sessions, completed count, summed planned minutes, and rounded completion percentage (guarding against division by zero when the list is empty).</p>
+            </div>
+            <div class="explain-col">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates functional array programming, defensive edge-case handling (0-item lists), and client-side security hygiene against Cross-Site Scripting (XSS).</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Demo -->
+    <section class="topic-section" id="live-demo" aria-labelledby="h-demo">
+      <div class="container">
+        <div class="sec-kicker">05 &middot; Working Example</div>
+        <h2 id="h-demo">Interactive Demonstration</h2>
+        <div class="demo-card">
+          <div class="demo-head">
+            <div>
+              <h3>StudySprint — Vanilla ES6+ Study Planner</h3>
+              <p>A reactive, zero-framework study tracker with live KPIs, Pomodoro timer, async/await loader, and event log — 100% offline.</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary" data-preview-toggle="preview-javascript" aria-expanded="false" aria-controls="preview-javascript"><span>Preview Inline</span></button>
+              <a class="btn btn-primary" href="demos/javascript-demo.html">Open Full Demo &#8599;</a>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-box">
+              <h4>How It Works</h4>
+              <p>Written as a strict-mode vanilla JS IIFE (classic script for full file:// compatibility) with no external libraries. It manages a persistent array of study sessions in localStorage (ak-v2-studysprint-db), validates form inputs before insertion, filters by search text and topic, drives a 25-minute SVG countdown ring via setInterval/clearInterval, simulates async network fetches via Promises + async/await, and logs every interaction in real time.</p>
+            </div>
+            <div class="demo-box">
+              <h4>What It Demonstrates</h4>
+              <p>Demonstrates full command of client-side JavaScript fundamentals: DOM manipulation, event delegation, keyboard shortcuts (&#x27;/&#x27; to search, Escape to clear), functional array methods, XSS escaping, Web Storage, timers, and structured asynchronous error handling.</p>
+            </div>
+            <div class="try-list">
+              <h4>Suggested Walkthrough (Try This)</h4>
+              <ol>
+              <li>Submit the Add Session form blank (or with 2 minutes) to see inline validation, then add a valid session such as &#x27;Test async/await catch block&#x27; (40 min).</li>
+              <li>Toggle checkboxes and delete a session — watch all four KPI cards recalculate immediately and notice each entry recorded in the Live DOM Event Log.</li>
+              <li>Press the &#x27;/&#x27; key on your keyboard to jump straight into search, filter by &#x27;CSS&#x27;, and press Escape to clear.</li>
+              <li>Click &#x27;Fetch Tip (Async)&#x27; to watch the Promise pending -&gt; resolved flow, then tick &#x27;Simulate rejection&#x27; and fetch again to observe try/catch/finally.</li>
+              <li>Start, pause, and reset the 25:00 Pomodoro Focus Timer to test setInterval and SVG stroke-dashoffset animation.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="preview-drawer" id="preview-javascript" hidden>
+            <div class="preview-toolbar">
+              <span>Interactive inline preview &middot; <code>demos/javascript-demo.html</code></span>
+              <div class="preview-sizes" role="group" aria-label="Preview viewport width">
+                <button type="button" class="size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <iframe class="preview-frame" data-src="demos/javascript-demo.html" title="StudySprint — Vanilla ES6+ Study Planner live preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Best Practices -->
+    <section class="topic-section section-alt" id="best-practices" aria-labelledby="h-bp">
+      <div class="container">
+        <div class="sec-kicker">06 &middot; Engineering Standards</div>
+        <h2 id="h-bp">Best Practices &amp; Key Takeaways</h2>
+        <div class="bp-grid">
+          <div class="bp-card"><h3>Enable Strict Mode &amp; Avoid Globals</h3><p>Wrap classic scripts in an IIFE with &#x27;use strict&#x27; (or use ES modules on HTTP servers) to prevent accidental global variables and silent failures.</p></div>
+          <div class="bp-card"><h3>Sanitise Untrusted Input (Prevent XSS)</h3><p>Prefer textContent over innerHTML for user-supplied strings; when building HTML fragments, always escape &amp;, &lt;, &gt;, and quotes.</p></div>
+          <div class="bp-card"><h3>Always Clean Up Timers &amp; Listeners</h3><p>Store interval IDs and call clearInterval() when pausing or completing timers so orphaned callbacks never accumulate in memory.</p></div>
+          <div class="bp-card"><h3>Handle Errors Explicitly</h3><p>Wrap JSON.parse(), localStorage access, and async/await calls in try/catch blocks so edge cases degrade gracefully with helpful user feedback.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section class="topic-section" id="references" aria-labelledby="h-ref">
+      <div class="container">
+        <div class="sec-kicker">07 &middot; Sources</div>
+        <h2 id="h-ref">References</h2>
+        <ol class="ref-list">
+          <li>ECMA International (2025) ECMAScript Language Specification (ECMA-262). Available at: https://tc39.es/ecma262/ (Accessed: December 2026).</li>
+          <li>MDN Web Docs (2026) JavaScript Guide — Promises, async function, &amp; The event loop. Available at: https://developer.mozilla.org/en-US/docs/Web/JavaScript (Accessed: December 2026).</li>
+          <li>Haverbeke, M. (2024) Eloquent JavaScript. 4th edn. San Francisco: No Starch Press.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Topic pagination">
+      <a class="pager-link" href="bootstrap.html">
+        <span class="pager-dir">&larr; Previous Topic</span>
+        <span class="pager-title">04. Bootstrap Framework</span>
+      </a>
+      <a class="pager-link is-next" href="index.html">
+        <span class="pager-dir">Completed &rarr;</span>
+        <span class="pager-title">Return to Home</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">JavaScript Portfolio Section</h3>
+      <p class="footer-desc">Powering interactive interfaces, state persistence, and asynchronous logic with ES6+.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

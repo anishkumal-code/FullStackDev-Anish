@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himalaya Trails Studio — Pure CSS3 Demo | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css-demo.css">
+</head>
+<body>
+  <!-- Pure CSS palette switcher state radios (0 JavaScript) -->
+  <input class="vh-radio" type="radio" name="palette" id="pal-emerald" checked>
+  <input class="vh-radio" type="radio" name="palette" id="pal-slate">
+  <input class="vh-radio" type="radio" name="palette" id="pal-amber">
+
+  <div class="theme-stage">
+    <header class="topbar">
+      <div class="bar-group">
+        <a class="pill" href="../css.html">&larr; Back to CSS</a>
+        <a class="pill" href="../index.html">Home</a>
+      </div>
+      <span class="badge">Demo 03 · Pure CSS3 · 0 JavaScript</span>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1>Himalaya Trails — CSS3 Showcase</h1>
+          <p>Switch palettes, browse interactive tabs, hover trail cards, and inspect responsive layout rules — all driven by <strong>CSS custom properties, selectors, Grid, Flexbox, and keyframes</strong> with zero JavaScript.</p>
+        </div>
+        <div class="palette-box">
+          <div class="palette-title">CSS-Only Theme Switcher (:checked ~)</div>
+          <div class="palette-pills">
+            <label class="pill" for="pal-emerald">Alpine Emerald</label>
+            <label class="pill" for="pal-slate">Night Slate</label>
+            <label class="pill" for="pal-amber">Warm Amber</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <span class="kicker">01 · CSS Box Model</span>
+        <h2><code>content-box</code> vs <code>border-box</code></h2>
+        <p class="lead">Both boxes below have <code>padding: 20px</code> and an <code>8px</code> border. With <code>border-box</code>, the declared <code>width: 240px</code> stays predictable because padding and border fit inside it.</p>
+        <div class="box-compare">
+          <div class="box-track">
+            <strong><code>box-sizing: content-box</code></strong>
+            <div class="box-sample is-content-box">Content: 184px<br>+ 40px padding + 16px border = <strong>240px total</strong></div>
+            <p class="box-note">Browser default — adding padding expands total rendered width.</p>
+          </div>
+          <div class="box-track">
+            <strong><code>box-sizing: border-box</code></strong>
+            <div class="box-sample is-border-box">Declared width: 240px<br>Includes padding &amp; border = <strong>240px total</strong></div>
+            <p class="box-note">Recommended modern reset (<code>*, *::before, *::after</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <span class="kicker">02 · Responsive CSS Grid &amp; Hover Transitions</span>
+        <h2>Nepal Trail Directory</h2>
+        <p class="lead">Powered by a single rule: <code>grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))</code>. Resize the viewport and cards reflow cleanly without extra media queries.</p>
+        <div class="trail-grid">
+          <article class="trail-card">
+            <div class="trail-banner b-annapurna"><span>Gandaki</span><span>4,130 m</span></div>
+            <div class="trail-body">
+              <h3>Annapurna Base Camp</h3>
+              <p>Terraced rhododendron ridges leading into a dramatic amphitheatre of Himalayan peaks.</p>
+              <div class="trail-meta"><span>8–10 days</span><span>Moderate</span></div>
+            </div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-banner b-langtang"><span>Bagmati</span><span>3,870 m</span></div>
+            <div class="trail-body">
+              <h3>Langtang Valley</h3>
+              <p>Glacial valley route combining Tamang heritage villages and sweeping alpine pastures.</p>
+              <div class="trail-meta"><span>7 days</span><span>Moderate</span></div>
+            </div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-banner b-mardi"><span>Kaski</span><span>4,500 m</span></div>
+            <div class="trail-body">
+              <h3>Mardi Himal Ridge</h3>
+              <p>Quiet forest ridge walk offering close-up sunrise views of Machhapuchhre.</p>
+              <div class="trail-meta"><span>5 days</span><span>Challenging</span></div>
+            </div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-banner b-rara"><span>Karnali</span><span>2,990 m</span></div>
+            <div class="trail-body">
+              <h3>Rara Lake Circuit</h3>
+              <p>Pine-fringed trail surrounding Nepal's deepest high-altitude freshwater lake.</p>
+              <div class="trail-meta"><span>4–6 days</span><span>Easy–Mod</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <span class="kicker">03 · Pure CSS Interactive Tabs</span>
+        <h2>Choosing the Right Layout Tool</h2>
+        <input class="vh-radio" type="radio" name="layout-tab" id="tab-flex" checked>
+        <input class="vh-radio" type="radio" name="layout-tab" id="tab-grid">
+        <input class="vh-radio" type="radio" name="layout-tab" id="tab-fluid">
+        <div class="css-tabs-bar">
+          <label class="pill" for="tab-flex">Flexbox (1D)</label>
+          <label class="pill" for="tab-grid">CSS Grid (2D)</label>
+          <label class="pill" for="tab-fluid">Fluid clamp()</label>
+        </div>
+        <div class="tab-panel panel-flex">
+          <p><strong>Flexbox</strong> arranges items along a single axis (a row or a column). It excels at navigation bars, button groups, alignment inside cards, and evenly distributed footer rows.</p>
+        </div>
+        <div class="tab-panel panel-grid">
+          <p><strong>CSS Grid</strong> controls rows and columns simultaneously. Combined with <code>auto-fit</code>, <code>minmax()</code>, and <code>fr</code> units, it builds resilient page shells and card catalogues with minimal CSS.</p>
+        </div>
+        <div class="tab-panel panel-fluid">
+          <p><strong>Fluid Typography</strong> uses <code>clamp(min, preferred, max)</code> so headings scale smoothly across phones, tablets, and desktops without abrupt jumps at fixed breakpoints.</p>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <span class="kicker">04 · Selector Specificity &amp; Cascade</span>
+        <h2>Why One Rule Wins Over Another</h2>
+        <div class="spec-list spec-demo-box">
+          <div class="spec-item"><span>Element selector: <code>p</code></span><span class="spec-score">(0, 0, 1)</span></div>
+          <div class="spec-item"><span>Class selector: <code>.spec-class</code></span><span class="spec-score">(0, 1, 0)</span></div>
+          <div class="spec-item"><span>ID selector: <code>#spec-winner</code></span><span class="spec-score">(1, 0, 0)</span></div>
+          <div class="spec-item">
+            <p class="spec-class" id="spec-winner" style="margin:0;">This paragraph matches <code>p</code>, <code>.spec-class</code>, and <code>#spec-winner</code> — the ID rule wins because (1,0,0) &gt; (0,1,0) &gt; (0,0,1).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <span class="kicker">05 · Fluid Type &amp; Keyframe Motion</span>
+        <div class="fluid-heading">Resizes smoothly with clamp(1.25rem, 3.2vw, 2.35rem)</div>
+        <div class="motion-row">
+          <div class="pulse-dot" aria-hidden="true"></div>
+          <div class="float-chip">@keyframes gentleFloat</div>
+          <span class="box-note">Animations automatically pause for users who enable <code>prefers-reduced-motion: reduce</code>.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

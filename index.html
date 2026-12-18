@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-page CET138 Full Stack Development Assignment 1 ePortfolio by Anish Kumal (250970552), ISMT College.">
+  <title>Anish Kumal — CET138 Full Stack ePortfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="reading-progress"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/avatar.jpg" alt="" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anish Kumal</span>
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero (Split Layout) -->
+    <section class="hero hero-home">
+      <div class="container hero-grid hero-home-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Junior Full Stack Developer</span>
+          <h1 class="hero-stacked">
+            <span>Hi,</span>
+            <span class="hero-accent">I&rsquo;m Anish,</span>
+            <span>Web Developer</span>
+          </h1>
+          <p class="hero-lead">
+            I am <strong>Anish Kumal</strong> (Student ID: 250970552), a BSC.IT undergraduate at
+            <strong>ISMT College</strong> in Bharatpur, Chitwan. I built this multi-page ePortfolio for
+            <strong>CET138 Full Stack Development (Assignment 1 — ePortfolio)</strong> to bring together
+            my practical learning across front-end and back-end web engineering &mdash; covering semantic HTML5, responsive CSS3,
+            local Bootstrap 5.3.9 components, vanilla ES6+ JavaScript, and three-tier full stack architecture. Every page is
+            crafted to be clear, accessible, responsive across devices, and 100% functional offline, with five matching Word
+            reports and live code evidence ready for review.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-pill btn-lg" href="#projects">See the projects &rarr;</a>
+            <a class="btn btn-secondary btn-pill" href="fullstack.html">Start with Full Stack</a>
+          </div>
+        </div>
+
+        <aside class="portrait-card" aria-label="Student profile photograph and details">
+          <div class="portrait-frame">
+            <img src="assets/images/profile.jpg" alt="Portrait photograph of Anish Kumal" width="522" height="580">
+          </div>
+          <div class="portrait-meta">
+            <div class="pm-item"><span class="pm-k">Student ID</span><span class="pm-v">250970552</span></div>
+            <div class="pm-item"><span class="pm-k">Programme</span><span class="pm-v">BSC.IT &middot; 2029</span></div>
+            <div class="pm-item"><span class="pm-k">College</span><span class="pm-v">ISMT College</span></div>
+            <div class="pm-item"><span class="pm-k">Module Tutor</span><span class="pm-v">Rupak Sir</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. What I Used (4 Centered Cards) -->
+    <section class="section" id="toolkit" aria-labelledby="stackHeading">
+      <div class="container">
+        <div class="section-title-center">
+          <h2 id="stackHeading">What I Used</h2>
+          <p>The core languages and locally bundled framework powering every page and interactive demo in this ePortfolio.</p>
+        </div>
+        <div class="used-grid">
+          <a class="used-card" href="html.html">
+            <span class="used-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </span>
+            <h3>HTML5</h3>
+            <p>Organises every page with meaningful landmarks, clean heading order, accessible tables, and native form constraint validation for screen readers and search engines.</p>
+            <span class="used-link">Open HTML section &rarr;</span>
+          </a>
+          <a class="used-card" href="css.html">
+            <span class="used-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+            </span>
+            <h3>CSS3</h3>
+            <p>Shapes visual rhythm using custom properties for Light and Dark themes, Flexbox, intrinsic CSS Grid, fluid clamp() typography, and reduced-motion friendly transitions.</p>
+            <span class="used-link">Open CSS section &rarr;</span>
+          </a>
+          <a class="used-card" href="bootstrap.html">
+            <span class="used-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </span>
+            <h3>Bootstrap 5</h3>
+            <p>Bundled locally (v5.3.9) to accelerate responsive 12-column grids and accessible UI widgets &mdash; Carousel, Modal, Toast, Accordion, and Offcanvas &mdash; with zero CDN dependency.</p>
+            <span class="used-link">Open Bootstrap section &rarr;</span>
+          </a>
+          <a class="used-card" href="javascript.html">
+            <span class="used-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </span>
+            <h3>JavaScript</h3>
+            <p>Drives client-side interactivity using strict ES6+ syntax, DOM updates, event delegation, localStorage persistence, live timers, and async/await Promises with error handling.</p>
+            <span class="used-link">Open JavaScript section &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Stats Strip (Centered 4-Column Row) -->
+    <section class="section section-alt stats-band" aria-label="Portfolio summary figures">
+      <div class="container">
+        <div class="stats-band-grid">
+          <div class="stat-band-item">
+            <span class="stat-big">5</span>
+            <p>Assessed topics</p>
+          </div>
+          <div class="stat-band-item">
+            <span class="stat-big">5</span>
+            <p>Interactive demos</p>
+          </div>
+          <div class="stat-band-item">
+            <span class="stat-big">15</span>
+            <p>Code evidence blocks</p>
+          </div>
+          <div class="stat-band-item">
+            <span class="stat-big">100%</span>
+            <p>Offline-ready</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code Examples (3 Side-by-Side Cards) -->
+    <section class="section" id="code-examples" aria-labelledby="previewHeading">
+      <div class="container">
+        <div class="section-title-center">
+          <h2 id="previewHeading">Code Examples</h2>
+          <p>Real snippets pulled straight from this portfolio&rsquo;s working demos &mdash; open any topic page for line-by-line explanations.</p>
+        </div>
+        <div class="code-tri-grid">
+          <article class="code-tri-card">
+            <h3>HTML5 Validation</h3>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-file"><span class="code-lang">HTML5</span> html-demo.html</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>&lt;label for=&quot;stId&quot;&gt;Student ID&lt;/label&gt;
+&lt;input id=&quot;stId&quot; name=&quot;studentId&quot;
+       type=&quot;text&quot; required
+       pattern=&quot;[0-9]&#123;9&#125;&quot;
+       aria-describedby=&quot;idHint&quot;
+       placeholder=&quot;250970552&quot;&gt;
+&lt;span class=&quot;hint&quot; id=&quot;idHint&quot;&gt;
+  Enter exactly 9 numeric digits.
+&lt;/span&gt;</code></pre>
+            </div>
+          </article>
+          <article class="code-tri-card">
+            <h3>CSS3 Grid &amp; Tokens</h3>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-file"><span class="code-lang">CSS3</span> css-demo.css</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>:root &#123;
+  --accent: #0f766e;
+  --surface: #ffffff;
+&#125;
+
+.trail-grid &#123;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(230px, 1fr)
+  );
+  gap: 16px;
+&#125;</code></pre>
+            </div>
+          </article>
+          <article class="code-tri-card">
+            <h3>JavaScript Async</h3>
+            <div class="code-block">
+              <div class="code-bar">
+                <span class="code-file"><span class="code-lang">JS</span> js-demo.js</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>try &#123;
+  const res = await mockFetchTip(
+    els.failTip.checked
+  );
+  els.tipBox.textContent = res.tip;
+&#125; catch (err) &#123;
+  els.tipBox.classList.add('is-err');
+  els.tipBox.textContent =
+    'Caught error: ' + err.message;
+&#125; finally &#123;
+  els.tipBtn.disabled = false;
+&#125;</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Work (Visual Screenshot Showcase of All 5 Demos) -->
+    <section class="section" id="projects" aria-labelledby="topicsHeading">
+      <div class="container">
+        <div class="section-title-center">
+          <h2 id="topicsHeading">Featured Work</h2>
+          <p>Five original, standalone interactive examples created for CET138 (100 marks total). Click any preview to run the live demo, or open its companion section page for full documentation.</p>
+        </div>
+        <div class="work-grid">
+        <article class="work-card">
+          <a class="work-thumb" href="demos/fullstack-demo.html" aria-label="Open CampusDesk — IT Support Ticket Simulator live demo">
+            <img src="assets/images/work-fullstack.jpg" alt="CampusDesk 3-tier full stack ticket simulator screenshot" width="760" height="475" loading="lazy">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">
+              <span class="work-badge">Topic 01 &middot; Full Stack Development</span>
+              <span class="work-marks">20 Marks</span>
+            </div>
+            <h3>CampusDesk</h3>
+            <p>Explore three-tier web architecture, RESTful CRUD contracts, HTTP status codes, and how frontend, backend, and database layers coordinate in real applications.</p>
+            <div class="work-links">
+              <a href="fullstack.html">Read section &rarr;</a>
+              <a class="link-demo" href="demos/fullstack-demo.html">Live demo &#8599;</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <a class="work-thumb" href="demos/html-demo.html" aria-label="Open Chitwan Tech Library — Pure HTML5 Portal live demo">
+            <img src="assets/images/work-html.jpg" alt="Chitwan Tech Library pure semantic HTML5 portal screenshot" width="760" height="475" loading="lazy">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">
+              <span class="work-badge">Topic 02 &middot; HTML5</span>
+              <span class="work-marks">20 Marks</span>
+            </div>
+            <h3>Chitwan Tech Library</h3>
+            <p>Master semantic landmarks, document outline rules, accessible tables, ARIA basics, and built-in HTML5 form validation — demonstrated in a strictly zero-JavaScript portal.</p>
+            <div class="work-links">
+              <a href="html.html">Read section &rarr;</a>
+              <a class="link-demo" href="demos/html-demo.html">Live demo &#8599;</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <a class="work-thumb" href="demos/css-demo.html" aria-label="Open Himalaya Trails Studio — Pure CSS3 Showcase live demo">
+            <img src="assets/images/work-css.jpg" alt="Himalaya Trails Studio pure CSS3 showcase screenshot" width="760" height="475" loading="lazy">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">
+              <span class="work-badge">Topic 03 &middot; CSS3</span>
+              <span class="work-marks">20 Marks</span>
+            </div>
+            <h3>Himalaya Trails Studio</h3>
+            <p>Understand the box model, cascade specificity, CSS custom properties, Flexbox vs Grid, fluid clamp() typography, and a zero-JS pure CSS3 interactive showcase.</p>
+            <div class="work-links">
+              <a href="css.html">Read section &rarr;</a>
+              <a class="link-demo" href="demos/css-demo.html">Live demo &#8599;</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <a class="work-thumb" href="demos/bootstrap-demo.html" aria-label="Open ISMT EventHub — Bootstrap 5.3.9 Portal live demo">
+            <img src="assets/images/work-bootstrap.jpg" alt="ISMT EventHub Bootstrap 5.3 responsive site screenshot" width="760" height="475" loading="lazy">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">
+              <span class="work-badge">Topic 04 &middot; Bootstrap Framework</span>
+              <span class="work-marks">20 Marks</span>
+            </div>
+            <h3>ISMT EventHub</h3>
+            <p>Examine Bootstrap&#x27;s grid breakpoints, utility API, accessible components (Modal, Carousel, Accordion, Toast, Offcanvas), and local offline bundling tradeoffs.</p>
+            <div class="work-links">
+              <a href="bootstrap.html">Read section &rarr;</a>
+              <a class="link-demo" href="demos/bootstrap-demo.html">Live demo &#8599;</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <a class="work-thumb" href="demos/javascript-demo.html" aria-label="Open StudySprint — Vanilla ES6+ Study Planner live demo">
+            <img src="assets/images/work-javascript.jpg" alt="StudySprint vanilla ES6+ planner and timer screenshot" width="760" height="475" loading="lazy">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">
+              <span class="work-badge">Topic 05 &middot; JavaScript</span>
+              <span class="work-marks">20 Marks</span>
+            </div>
+            <h3>StudySprint</h3>
+            <p>Dive into the DOM, event delegation, immutable array transforms, localStorage persistence, the Event Loop, and async/await Promises in a vanilla ES6+ planner app.</p>
+            <div class="work-links">
+              <a href="javascript.html">Read section &rarr;</a>
+              <a class="link-demo" href="demos/javascript-demo.html">Live demo &#8599;</a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Coding Journey (2-Column Split: Text + Workspace Visual) -->
+    <section class="section section-alt" id="journey" aria-labelledby="journeyHeading">
+      <div class="container">
+        <div class="section-title-center">
+          <h2 id="journeyHeading">My Coding Journey</h2>
+          <p>Building dependable web interfaces step by step through coursework, practice, and careful offline testing.</p>
+        </div>
+        <div class="journey-grid">
+          <div class="journey-text">
+            <p>During my BSC.IT studies at <strong>ISMT College</strong> in Bharatpur, Chitwan, I approached web development from the ground up. Starting with HTML5 taught me to focus on document meaning before visuals &mdash; using semantic landmarks, descriptive labels, and proper heading hierarchy so pages stay readable for both assistive tools and search engines.</p>
+            <p>Moving into CSS3 and Bootstrap 5.3 showed me how to balance custom design craft with component-based speed. With CSS custom properties, Flexbox, and Grid, I designed a cohesive emerald-and-slate system supporting both Light and Dark modes, while bundling Bootstrap 5.3.9 locally for rapid responsive layouts without relying on an active internet connection.</p>
+            <p>Finally, writing vanilla ES6+ JavaScript and mapping out three-tier full stack architecture connected every layer together. From simulating RESTful HTTP requests and SQL persistence in <strong>CampusDesk</strong> to building an async task tracker in <strong>StudySprint</strong>, each project in this portfolio reflects deliberate practice and pairs 1-to-1 with its written Word report.</p>
+          </div>
+          <div class="journey-ide" aria-label="Portfolio project structure and progress overview">
+            <div class="ide-bar">
+              <span class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="ide-title">cet138-eportfolio &mdash; Anish Kumal</span>
+              <span class="ide-pill">Offline OK</span>
+            </div>
+            <div class="ide-body">
+              <div class="ide-tree" aria-hidden="true">
+                <div class="ide-folder">&#9662; Website/</div>
+                <div class="ide-file is-active">index.html</div>
+                <div class="ide-file">fullstack.html</div>
+                <div class="ide-file">html.html</div>
+                <div class="ide-file">css.html</div>
+                <div class="ide-file">bootstrap.html</div>
+                <div class="ide-file">javascript.html</div>
+                <div class="ide-folder">&#9656; demos/ <small>(5 apps)</small></div>
+                <div class="ide-folder">&#9656; Documents/ <small>(5 .docx)</small></div>
+              </div>
+              <div class="ide-stages">
+                <div class="ide-stage-head">Module Milestones &middot; 5 / 5</div>
+                <div class="ide-stage">
+                  <span><strong>01</strong> HTML5 Semantics &amp; Forms</span>
+                  <em>Done</em>
+                </div>
+                <div class="ide-stage">
+                  <span><strong>02</strong> CSS3 Grid, Flex &amp; Tokens</span>
+                  <em>Done</em>
+                </div>
+                <div class="ide-stage">
+                  <span><strong>03</strong> Bootstrap 5.3 UI &amp; Grid</span>
+                  <em>Done</em>
+                </div>
+                <div class="ide-stage">
+                  <span><strong>04</strong> ES6+ JS, DOM &amp; Async</span>
+                  <em>Done</em>
+                </div>
+                <div class="ide-stage">
+                  <span><strong>05</strong> 3-Tier Full Stack &amp; REST</span>
+                  <em>Done</em>
+                </div>
+                <div class="ide-foot">
+                  <span>0 errors &middot; 0 external CDNs</span>
+                  <span>ID: 250970552</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact (Centered Form) -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-title-center">
+          <h2 id="contactHeading">Contact</h2>
+          <p>Write a quick message below or reach me directly at <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a>.</p>
+        </div>
+        <div class="contact-wrap">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message" required></textarea>
+            </div>
+            <div class="contact-actions">
+              <button type="submit" class="btn btn-primary btn-pill">Send Message</button>
+              <button type="button" class="btn btn-secondary btn-pill" data-copy-value="anishkumal1000@gmail.com">Copy Email</button>
+            </div>
+            <div class="form-status" id="contact-status" role="status" aria-live="polite" hidden></div>
+          </form>
+          <p class="contact-note">
+            <strong>Anish Kumal</strong> &middot; ID: 250970552 &middot; ISMT College, Bharatpur, Chitwan &middot; BSC.IT (Class of 2029) &middot; Tutor: Rupak Sir
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h3 class="footer-title">Anish Kumal — ePortfolio</h3>
+      <p class="footer-desc">Built for CET138 Full Stack Development (Assignment 1 — ePortfolio) at ISMT College, Bharatpur, Chitwan.</p>
+      <p class="footer-credit"><small>Created by Anish Kumal (ID: 250970552) &middot; BSC.IT 2029 &middot; Tutor: Rupak Sir</small></p>
+      <div class="footer-icons" aria-label="Quick links">
+        <a href="mailto:anishkumal1000@gmail.com" aria-label="Email Anish Kumal" title="Email anishkumal1000@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="index.html" aria-label="Portfolio Home" title="Portfolio Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="index.html#projects" aria-label="Featured Work and Demos" title="Featured Work &amp; Demos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </a>
+        <a href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

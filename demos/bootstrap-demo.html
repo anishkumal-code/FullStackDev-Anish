@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISMT EventHub — Bootstrap 5.3.9 Demo | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('ak-v2-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-bs-theme',t);document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root {
+      --bs-primary: #0f766e;
+      --bs-primary-rgb: 15, 118, 110;
+      --bs-body-font-family: "DM Sans", system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, h5, .navbar-brand { font-family: "Space Grotesk", system-ui, sans-serif; }
+    .btn-primary {
+      --bs-btn-bg: #0f766e;
+      --bs-btn-border-color: #0f766e;
+      --bs-btn-hover-bg: #115e59;
+      --bs-btn-hover-border-color: #115e59;
+      --bs-btn-active-bg: #134e4a;
+    }
+    .btn-outline-primary {
+      --bs-btn-color: #0f766e;
+      --bs-btn-border-color: #0f766e;
+      --bs-btn-hover-bg: #0f766e;
+      --bs-btn-hover-border-color: #0f766e;
+    }
+    [data-bs-theme="dark"] .btn-outline-primary {
+      --bs-btn-color: #5eead4;
+      --bs-btn-border-color: #2dd4bf;
+    }
+    .hero-slide {
+      min-height: 245px;
+      border-radius: 1rem;
+      padding: clamp(1.6rem, 4vw, 2.8rem) clamp(3rem, 7.5vw, 5.8rem);
+      color: #ffffff;
+    }
+    .hero-slide code {
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 0.1em 0.36em;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    #eventCarousel .carousel-control-prev,
+    #eventCarousel .carousel-control-next { width: 6%; }
+    .slide-1 { background: linear-gradient(135deg, #0f3d38, #0f766e); }
+    .slide-2 { background: linear-gradient(135deg, #1e293b, #0f766e); }
+    .slide-3 { background: linear-gradient(135deg, #78350f, #b45309); }
+    .bp-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+  </style>
+</head>
+<body class="bg-body-tertiary">
+  <!-- Sticky Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+        <span class="badge text-bg-primary rounded-2 px-2 py-1">EH</span>
+        <span>ISMT EventHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ehNav" aria-controls="ehNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="ehNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="../bootstrap.html">&larr; Back to Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Portfolio Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <!-- Live Bootstrap Breakpoint Indicator -->
+          <span class="badge text-bg-warning bp-badge d-inline-flex d-sm-none">BP: xs (&lt;576px)</span>
+          <span class="badge text-bg-warning bp-badge d-none d-sm-inline-flex d-md-none">BP: sm (&ge;576px)</span>
+          <span class="badge text-bg-info bp-badge d-none d-md-inline-flex d-lg-none">BP: md (&ge;768px)</span>
+          <span class="badge text-bg-success bp-badge d-none d-lg-inline-flex d-xl-none">BP: lg (&ge;992px)</span>
+          <span class="badge text-bg-primary bp-badge d-none d-xl-inline-flex d-xxl-none">BP: xl (&ge;1200px)</span>
+          <span class="badge text-bg-dark bp-badge d-none d-xxl-inline-flex">BP: xxl (&ge;1400px)</span>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#quickDrawer">Quick Agenda</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="bsThemeBtn">Dark</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container py-4">
+    <!-- Carousel Banner -->
+    <div id="eventCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="hero-slide slide-1 d-flex flex-column justify-content-center">
+            <span class="badge text-bg-light text-dark align-self-start mb-2">Demo 04 · Offline Bootstrap 5.3.9</span>
+            <h1 class="display-6 fw-bold mb-2">Winter Tech Week 2026</h1>
+            <p class="lead mb-3 col-lg-8">Built with Bootstrap's 12-column grid, utility API, Carousel, Cards, Modal, Toast, Accordion, Offcanvas, and native <code>data-bs-theme</code> color modes — bundled 100% locally.</p>
+            <div>
+              <button class="btn btn-light fw-semibold" data-bs-toggle="modal" data-bs-target="#regModal" data-event="Winter Tech Week Opening">Register Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide slide-2 d-flex flex-column justify-content-center">
+            <span class="badge text-bg-warning align-self-start mb-2">Hands-On Workshop</span>
+            <h2 class="display-6 fw-bold mb-2">Responsive UI with Bootstrap Grid</h2>
+            <p class="lead mb-3 col-lg-8">Learn mobile-first breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>) and watch the live badge in the navbar adapt as you resize.</p>
+            <div>
+              <a class="btn btn-outline-light fw-semibold" href="#events">Browse Sessions</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide slide-3 d-flex flex-column justify-content-center">
+            <span class="badge text-bg-light text-dark align-self-start mb-2">24-Hour Sprint</span>
+            <h2 class="display-6 fw-bold mb-2">Chitwan Student Hackathon</h2>
+            <p class="lead mb-3 col-lg-8">Collaborate in teams of four to prototype a community-focused web application and pitch to faculty mentors.</p>
+            <div>
+              <button class="btn btn-light fw-semibold" data-bs-toggle="modal" data-bs-target="#regModal" data-event="Chitwan Student Hackathon">Join a Team</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#eventCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#eventCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- 12-Column Responsive Grid + Cards -->
+    <section id="events" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <h2 class="h3 fw-bold mb-1">Featured Campus Events</h2>
+          <p class="text-body-secondary mb-0">Uses <code>row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4</code> for automatic responsive columns.</p>
+        </div>
+        <span class="badge text-bg-secondary">3 Upcoming</span>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-bg-primary">Workshop</span>
+                <small class="text-body-secondary">19 Dec 2026</small>
+              </div>
+              <h3 class="h5 card-title fw-bold">Semantic HTML &amp; ARIA</h3>
+              <p class="card-text text-body-secondary flex-grow-1">Audit real student portfolios using keyboard navigation and screen-reader landmarks.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <small class="text-body-secondary">Lab 2 · 10:00 AM</small>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#regModal" data-event="Semantic HTML & ARIA">Book Seat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-bg-success">Lab Session</span>
+                <small class="text-body-secondary">20 Dec 2026</small>
+              </div>
+              <h3 class="h5 card-title fw-bold">Git Branching &amp; PRs</h3>
+              <p class="card-text text-body-secondary flex-grow-1">Practice feature branches, merge conflict resolution, and clean pull request reviews.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <small class="text-body-secondary">Lab 4 · 1:30 PM</small>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#regModal" data-event="Git Branching & PRs">Book Seat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-bg-warning">Panel</span>
+                <small class="text-body-secondary">21 Dec 2026</small>
+              </div>
+              <h3 class="h5 card-title fw-bold">Junior Dev Career Q&amp;A</h3>
+              <p class="card-text text-body-secondary flex-grow-1">Portfolio review tips, technical interview preparation, and internship expectations.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <small class="text-body-secondary">Hall A · 3:00 PM</small>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#regModal" data-event="Junior Dev Career Q&A">Book Seat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nav Pills + Responsive Table with Input Group Filter -->
+    <section id="schedule" class="mb-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
+          <h2 class="h4 fw-bold mb-0">Event Schedule</h2>
+          <div class="input-group" style="max-width: 280px;">
+            <span class="input-group-text" id="searchAddon">Filter</span>
+            <input type="search" id="schedSearch" class="form-control" placeholder="Search room or topic..." aria-describedby="searchAddon">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" id="schedTable">
+            <thead class="table-secondary">
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Session</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Seats Left</th>
+                <th scope="col">Track</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>19 Dec</td><td class="fw-semibold">Semantic HTML &amp; ARIA</td><td>Lab 2</td><td>14</td><td><span class="badge text-bg-primary">Frontend</span></td></tr>
+              <tr><td>20 Dec</td><td class="fw-semibold">Git Branching &amp; PRs</td><td>Lab 4</td><td>9</td><td><span class="badge text-bg-success">Workflow</span></td></tr>
+              <tr><td>20 Dec</td><td class="fw-semibold">REST API Design Basics</td><td>Lab 1</td><td>18</td><td><span class="badge text-bg-info">Backend</span></td></tr>
+              <tr><td>21 Dec</td><td class="fw-semibold">Junior Dev Career Q&amp;A</td><td>Hall A</td><td>32</td><td><span class="badge text-bg-warning">Career</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion FAQ -->
+    <section id="faq" class="mb-4">
+      <h2 class="h4 fw-bold mb-3">Frequently Asked Questions</h2>
+      <div class="accordion shadow-sm" id="ehAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+              Why bundle Bootstrap 5.3.9 locally instead of using a CDN?
+            </button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#ehAccordion">
+            <div class="accordion-body">Bundling <code>bootstrap.min.css</code> and <code>bootstrap.bundle.min.js</code> inside <code>assets/vendor/bootstrap/</code> guarantees the portfolio renders accurately even when opened offline from an extracted ZIP archive.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+              How does Dark Mode stay readable across tables and cards?
+            </button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#ehAccordion">
+            <div class="accordion-body">Bootstrap 5.3 introduces semantic color tokens driven by <code>data-bs-theme="dark"</code> on <code>&lt;html&gt;</code>, paired with theme-aware utilities such as <code>bg-body</code>, <code>text-body-secondary</code>, and <code>table-secondary</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registration Modal with Bootstrap Validation -->
+  <div class="modal fade" id="regModal" tabindex="-1" aria-labelledby="regModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="regForm" class="needs-validation" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="regModalLabel">Event Registration</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="regEvent" class="form-label">Selected Event</label>
+              <input type="text" id="regEvent" class="form-control" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="regName" class="form-label">Student Name</label>
+              <input type="text" id="regName" class="form-control" required placeholder="Anish Kumal">
+              <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label">Email Address</label>
+              <input type="email" id="regEmail" class="form-control" required placeholder="student@example.com">
+              <div class="invalid-feedback">Please provide a valid email address.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Confirm Seat</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Quick Agenda -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="quickDrawer" aria-labelledby="drawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h5 fw-bold" id="drawerLabel">Quick Agenda</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="text-body-secondary small">A responsive slide-over drawer powered by Bootstrap's <code>Offcanvas</code> component.</p>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>19 Dec · 10:00</strong><br><small class="text-body-secondary">Semantic HTML &amp; ARIA (Lab 2)</small></li>
+        <li class="list-group-item"><strong>20 Dec · 13:30</strong><br><small class="text-body-secondary">Git Branching &amp; PRs (Lab 4)</small></li>
+        <li class="list-group-item"><strong>21 Dec · 15:00</strong><br><small class="text-body-secondary">Junior Dev Career Q&amp;A (Hall A)</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="regToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="regToastBody">Registration confirmed!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'ak-v2-theme';
+      var btn = document.getElementById('bsThemeBtn');
+      function setMode(m) {
+        var dark = m === 'dark';
+        document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (btn) btn.textContent = dark ? 'Light' : 'Dark';
+        try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      }
+      setMode(document.documentElement.getAttribute('data-bs-theme') || 'light');
+      btn.addEventListener('click', function () {
+        setMode(document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      var regModalEl = document.getElementById('regModal');
+      regModalEl.addEventListener('show.bs.modal', function (ev) {
+        var trigger = ev.relatedTarget;
+        var evName = trigger ? trigger.getAttribute('data-event') : 'Winter Tech Week';
+        document.getElementById('regEvent').value = evName || 'Winter Tech Week';
+      });
+
+      var regForm = document.getElementById('regForm');
+      regForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!regForm.checkValidity()) {
+          regForm.classList.add('was-validated');
+          return;
+        }
+        var evName = document.getElementById('regEvent').value;
+        var name = document.getElementById('regName').value.trim();
+        bootstrap.Modal.getInstance(regModalEl).hide();
+        regForm.reset();
+        regForm.classList.remove('was-validated');
+        document.getElementById('regToastBody').textContent = name + ' registered for "' + evName + '".';
+        new bootstrap.Toast(document.getElementById('regToast')).show();
+      });
+
+      var search = document.getElementById('schedSearch');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#schedTable tbody tr'));
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        rows.forEach(function (tr) {
+          tr.style.display = tr.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
